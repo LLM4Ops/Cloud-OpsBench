@@ -111,7 +111,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "Service connectivity differs by source node, with failures on the affected node."
     },
     {
       "id": "M2",
@@ -166,7 +167,6 @@
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "nodes",
               "node"
@@ -182,7 +182,6 @@
         {
           "tool_name": "DescribeResource",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "nodes",
               "node"
@@ -191,7 +190,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "Pod, endpoint, Service or node observations provide the routing context or exclude a missing/unready backend."
     },
     {
       "id": "M3",
@@ -205,17 +205,13 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The kube-proxy service status on worker-02 directly identifies the stopped routing component."
     }
   ],
   "dependency_edges": [
     {
       "from": "M1",
-      "to": "M3",
-      "relation": "precedes"
-    },
-    {
-      "from": "M2",
       "to": "M3",
       "relation": "precedes"
     }

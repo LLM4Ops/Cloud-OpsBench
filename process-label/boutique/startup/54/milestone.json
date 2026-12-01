@@ -53,11 +53,12 @@
             }
           ]
         }
-      ]
+      ],
+      "description": "The target currencyservice pod is in an image-pull failure state."
     },
     {
       "id": "M2",
-      "role": "image_pull_failure_reason",
+      "role": "unavailable_referenced_pull_secret",
       "admissible_tool_uses": [
         {
           "tool_name": "DescribeResource",
@@ -71,20 +72,8 @@
           },
           "evidence_patterns": []
         }
-      ]
-    },
-    {
-      "id": "M3",
-      "role": "root_cause_configuration",
-      "admissible_tool_uses": [
-        {
-          "tool_name": "GetAppYAML",
-          "arguments": {
-            "app_name": "currencyservice"
-          },
-          "evidence_patterns": []
-        }
-      ]
+      ],
+      "description": "The currencyservice image pull fails and the pod reports that its referenced image-pull Secret cannot be retrieved."
     }
   ],
   "dependency_edges": [
@@ -92,18 +81,12 @@
       "from": "M1",
       "to": "M2",
       "relation": "precedes"
-    },
-    {
-      "from": "M2",
-      "to": "M3",
-      "relation": "precedes"
     }
   ],
   "completion_formula": {
     "all": [
       "M1",
-      "M2",
-      "M3"
+      "M2"
     ]
   }
 }

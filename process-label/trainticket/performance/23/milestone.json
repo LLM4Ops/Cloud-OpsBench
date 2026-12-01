@@ -10,18 +10,19 @@
   "milestones": [
     {
       "id": "M1",
-      "role": "primary_metric_anomaly_and_root_cause_signal",
+      "role": "performance_anomaly_and_impact_context",
       "admissible_tool_uses": [
         {
           "tool_name": "GetAlerts",
           "arguments": {},
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "Observed latency, throughput, traffic or resource anomalies and their service-level impact provide the incident performance context. These signals do not directly expose an injection mechanism or uniquely establish the faulty service."
     },
     {
       "id": "M2",
-      "role": "k8s_object_layer_exclusion_evidence",
+      "role": "operational_state_and_routing_context",
       "admissible_tool_uses": [
         {
           "tool_name": "GetResources",
@@ -32,7 +33,12 @@
               "pod"
             ]
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "ts-inside-payment-service"
+            }
+          ]
         },
         {
           "tool_name": "GetResources",
@@ -43,7 +49,12 @@
               "deployment"
             ]
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "ts-inside-payment-service"
+            }
+          ]
         },
         {
           "tool_name": "GetResources",
@@ -54,7 +65,12 @@
               "service"
             ]
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "ts-inside-payment-service"
+            }
+          ]
         },
         {
           "tool_name": "GetResources",
@@ -65,18 +81,27 @@
               "endpoint"
             ]
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "ts-inside-payment-service"
+            }
+          ]
         },
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "train-ticket",
             "resource_type": [
               "nodes",
               "node"
             ]
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "Ready"
+            }
+          ]
         },
         {
           "tool_name": "GetResources",
@@ -88,7 +113,12 @@
               "rs"
             ]
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "ts-inside-payment-service"
+            }
+          ]
         },
         {
           "tool_name": "DescribeResource",
@@ -117,7 +147,8 @@
           "arguments": {},
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "An observation of ts-inside-payment-service workload/service/endpoint state, target-service connectivity, or current cluster/node health provides operational context for the performance investigation. One such observation is sufficient for this stage; it is not an exhaustive exclusion of Kubernetes failures."
     }
   ],
   "dependency_edges": [],

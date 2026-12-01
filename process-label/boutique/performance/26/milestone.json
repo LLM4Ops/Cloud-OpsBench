@@ -17,7 +17,8 @@
           "arguments": {},
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "Performance alerts supply observed anomalies and localization signals; these signals do not by themselves establish a unique injected cause."
     },
     {
       "id": "M2",
@@ -38,7 +39,6 @@
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "nodes",
               "node"
@@ -49,7 +49,6 @@
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "nodes",
               "node"
@@ -108,7 +107,8 @@
           "arguments": {},
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "Kubernetes object health and available pod/node context support investigation of a node-level network anomaly."
     }
   ],
   "dependency_edges": [],

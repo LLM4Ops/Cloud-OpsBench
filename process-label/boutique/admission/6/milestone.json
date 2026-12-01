@@ -11,14 +11,88 @@
     {
       "id": "M0",
       "role": "initial_service_level_symptom",
+      "description": "The frontend service is unreachable or has no serving endpoints.",
       "admissible_tool_uses": [
         {
-          "tool_name": "GetErrorLogs",
+          "tool_name": "DescribeResource",
           "arguments": {
-            "namespace": "boutique",
-            "service_name": "frontend"
+            "resource_type": "services",
+            "name": "frontend",
+            "namespace": "boutique"
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "resource_type": "services",
+            "name": "frontend-external",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": "endpoints",
+            "name": [
+              "",
+              null
+            ]
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "frontend"
+            }
+          ]
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "resource_type": "endpoints",
+            "name": "frontend",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "endpoints",
+            "name": "frontend",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "frontend"
+            }
+          ]
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "resource_type": "endpoints",
+            "name": "frontend-external",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "endpoints",
+            "name": "frontend-external",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "frontend"
+            }
+          ]
         },
         {
           "tool_name": "CheckServiceConnectivity",
@@ -28,84 +102,36 @@
             "port": 80
           },
           "evidence_patterns": []
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "endpoints",
-              "endpoint",
-              "ep"
-            ],
-            "name": "frontend"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "endpoints",
-              "endpoint",
-              "ep"
-            ]
-          },
-          "evidence_patterns": []
         }
       ]
     },
     {
       "id": "M1",
       "role": "primary_workload_creation_symptom",
+      "description": "The frontend workload has no successfully created pods despite desired replicas.",
       "admissible_tool_uses": [
         {
           "tool_name": "GetResources",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
+            "resource_type": "deployments",
+            "name": [
+              "",
+              null
             ]
           },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
-            ],
-            "label_selector": "app=frontend"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "pods",
-              "pod"
-            ],
-            "label_selector": "app=frontend"
-          },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "frontend"
+            }
+          ]
         },
         {
           "tool_name": "DescribeResource",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
-            ],
+            "resource_type": "deployments",
             "name": "frontend"
           },
           "evidence_patterns": []
@@ -113,43 +139,117 @@
         {
           "tool_name": "GetResources",
           "arguments": {
+            "resource_type": "deployments",
+            "name": "frontend",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "frontend"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "replicasets",
-              "replicaset",
-              "rs"
+            "resource_type": "replicasets",
+            "name": [
+              "",
+              null
             ]
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "frontend-fbbd6d5f5"
+            }
+          ]
         },
         {
           "tool_name": "DescribeResource",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "replicasets",
-              "replicaset",
-              "rs"
-            ],
+            "resource_type": "replicasets",
             "name": "frontend-fbbd6d5f5"
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "replicasets",
+            "name": "frontend-fbbd6d5f5",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "frontend-fbbd6d5f5"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "pods",
+            "name": [
+              "",
+              null
+            ],
+            "namespace": "boutique",
+            "label_selector": "app=frontend"
+          },
+          "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "deployments",
+            "name": [
+              "",
+              null
+            ],
+            "namespace": "boutique",
+            "label_selector": "app=frontend"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "frontend"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "events",
+            "name": [
+              "",
+              null
+            ],
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "frontend-fbbd6d5f5"
+            }
+          ]
         }
       ]
     },
     {
       "id": "M2",
-      "role": "admission_denial",
+      "role": "root_cause_mechanism",
+      "description": "The frontend workload references missing ServiceAccount boutique/frontend-missing, preventing pod creation.",
       "admissible_tool_uses": [
         {
           "tool_name": "DescribeResource",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "replicasets",
-              "replicaset",
-              "rs"
-            ],
+            "resource_type": "replicasets",
             "name": "frontend-fbbd6d5f5"
           },
           "evidence_patterns": []
@@ -157,51 +257,87 @@
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "events",
-              "event"
-            ]
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
+            "resource_type": "events",
+            "name": [
+              "",
+              null
             ],
-            "name": "frontend"
+            "namespace": "boutique"
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "frontend-fbbd6d5f5"
+            }
+          ]
         }
-      ]
-    },
-    {
-      "id": "M3",
-      "role": "root_cause_configuration_confirmation",
-      "admissible_tool_uses": [
+      ],
+      "admissible_evidence_groups": [
         {
-          "tool_name": "GetAppYAML",
-          "arguments": {
-            "app_name": "frontend"
-          },
-          "evidence_patterns": []
+          "tool_uses": [
+            {
+              "tool_name": "GetAppYAML",
+              "arguments": {
+                "app_name": "frontend"
+              },
+              "evidence_patterns": []
+            },
+            {
+              "tool_name": "GetResources",
+              "arguments": {
+                "resource_type": [
+                  "serviceaccounts",
+                  "serviceaccount",
+                  "sa"
+                ],
+                "name": [
+                  "",
+                  null
+                ],
+                "namespace": "boutique"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "literal",
+                  "value": "default"
+                }
+              ]
+            }
+          ]
         },
         {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "serviceaccounts",
-              "serviceaccount",
-              "sa"
-            ]
-          },
-          "evidence_patterns": []
+          "tool_uses": [
+            {
+              "tool_name": "DescribeResource",
+              "arguments": {
+                "namespace": "boutique",
+                "resource_type": "deployments",
+                "name": "frontend"
+              },
+              "evidence_patterns": []
+            },
+            {
+              "tool_name": "GetResources",
+              "arguments": {
+                "resource_type": [
+                  "serviceaccounts",
+                  "serviceaccount",
+                  "sa"
+                ],
+                "name": [
+                  "",
+                  null
+                ],
+                "namespace": "boutique"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "literal",
+                  "value": "default"
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -216,19 +352,13 @@
       "from": "M1",
       "to": "M2",
       "relation": "precedes"
-    },
-    {
-      "from": "M2",
-      "to": "M3",
-      "relation": "precedes"
     }
   ],
   "completion_formula": {
     "all": [
       "M0",
       "M1",
-      "M2",
-      "M3"
+      "M2"
     ]
   }
 }

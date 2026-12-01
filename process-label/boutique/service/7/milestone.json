@@ -19,8 +19,22 @@
             "service_name": "frontend"
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique",
+            "service_name": "frontend"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "could not retrieve currencies: rpc error: code = Unavailable desc = connection error: desc ="
+            }
+          ]
         }
-      ]
+      ],
+      "description": "The service error supplies symptom/dependency localization."
     },
     {
       "id": "M2",
@@ -33,7 +47,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The frontend workload exposes the downstream address configured in its environment."
     },
     {
       "id": "M3",
@@ -187,7 +202,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The actual downstream Service identity and exposed address/port are observed for comparison."
     }
   ],
   "dependency_edges": [

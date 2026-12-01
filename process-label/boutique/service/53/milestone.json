@@ -75,8 +75,48 @@
               "value": "<none>"
             }
           ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique",
+            "service_name": "frontend"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "Can't access cart storage"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique",
+            "service_name": "frontend"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "failed to add to cart: rpc error: code = FailedPrecondition desc = Can't access cart storage. StackE"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique",
+            "service_name": "frontend"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "could not retrieve cart: rpc error: code = Canceled desc = context canceled"
+            }
+          ]
         }
-      ]
+      ],
+      "description": "The target service exhibits a routing/connectivity symptom."
     },
     {
       "id": "M2a",
@@ -89,7 +129,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The complete application YAML exposes both sides of the selector/label mismatch."
     },
     {
       "id": "M2b",
@@ -135,7 +176,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The Service side of the selector/label relation is observed."
     },
     {
       "id": "M2c",
@@ -219,8 +261,31 @@
             "show_labels": true
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": [
+              "pod",
+              "pods",
+              "po"
+            ],
+            "name": "redis-cart-68db7b6f97-xtx5r"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "Labels:"
+            },
+            {
+              "kind": "literal",
+              "value": "app=redis-cart"
+            }
+          ]
         }
-      ]
+      ],
+      "description": "The backend side of the selector/label relation is observed for comparison."
     }
   ],
   "dependency_edges": [
@@ -235,7 +300,7 @@
       "relation": "precedes"
     },
     {
-      "from": "M2b",
+      "from": "M1",
       "to": "M2c",
       "relation": "precedes"
     }

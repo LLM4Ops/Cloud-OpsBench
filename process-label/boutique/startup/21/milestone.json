@@ -17,18 +17,88 @@
           "arguments": {
             "namespace": "boutique",
             "resource_type": [
+              "pods",
               "pod",
-              "pods"
+              "po"
             ]
           },
           "evidence_patterns": [
             {
-              "kind": "literal",
-              "value": "currencyservice"
+              "kind": "regex",
+              "value": "(?m)^currencyservice\\-7c7bd666d4\\-5jzs6[ \\t]+\\d+/\\d+[ \\t]+(?:ErrImagePull|ImagePullBackOff)\\b",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": [
+              "pods",
+              "pod",
+              "po"
+            ],
+            "name": "currencyservice-7c7bd666d4-5jzs6"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "(?m)^Name:[ \\t]+currencyservice\\-7c7bd666d4\\-5jzs6[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
             },
             {
               "kind": "regex",
-              "value": "ErrImagePull|ImagePullBackOff"
+              "value": "(?m)^Namespace:[ \\t]+boutique[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "(?m)^[ \\t]*Reason:[ \\t]+(?:ErrImagePull|ImagePullBackOff)\\b",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": [
+              "pods",
+              "pod",
+              "po"
+            ],
+            "name": "currencyservice-7c7bd666d4-5jzs6"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "(?m)^Name:[ \\t]+currencyservice\\-7c7bd666d4\\-5jzs6[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "(?m)^Namespace:[ \\t]+boutique[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "Failed to pull image \"us\\-central1\\-docker\\.pkg\\.dev/google\\-samples/microservices\\-demo/currencyservice:v0\\.10\\.999\":[^\\r\\n]*not found",
+              "flags": [
+                "case_sensitive"
+              ]
             }
           ]
         },
@@ -37,54 +107,83 @@
           "arguments": {
             "namespace": "boutique",
             "resource_type": [
-              "pod",
-              "pods"
-            ],
-            "label_selector": "app=currencyservice"
+              "events",
+              "event"
+            ]
           },
           "evidence_patterns": [
             {
-              "kind": "literal",
-              "value": "currencyservice"
-            },
-            {
               "kind": "regex",
-              "value": "ErrImagePull|ImagePullBackOff"
+              "value": "(?m)^[^\\r\\n]*\\bpod/currencyservice\\-7c7bd666d4\\-5jzs6[ \\t]+Failed to pull image \"us\\-central1\\-docker\\.pkg\\.dev/google\\-samples/microservices\\-demo/currencyservice:v0\\.10\\.999\":[^\\r\\n]*not found",
+              "flags": [
+                "case_sensitive"
+              ]
             }
           ]
         }
-      ]
+      ],
+      "description": "The target currencyservice pod fails to pull its image."
     },
     {
       "id": "M2",
-      "role": "image_pull_failure_reason",
+      "role": "specific_image_pull_failure",
       "admissible_tool_uses": [
         {
           "tool_name": "DescribeResource",
           "arguments": {
             "namespace": "boutique",
             "resource_type": [
+              "pods",
               "pod",
-              "pods"
+              "po"
             ],
             "name": "currencyservice-7c7bd666d4-5jzs6"
           },
-          "evidence_patterns": []
-        }
-      ]
-    },
-    {
-      "id": "M3",
-      "role": "root_cause_configuration",
-      "admissible_tool_uses": [
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "(?m)^Name:[ \\t]+currencyservice\\-7c7bd666d4\\-5jzs6[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "(?m)^Namespace:[ \\t]+boutique[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "Failed to pull image \"us\\-central1\\-docker\\.pkg\\.dev/google\\-samples/microservices\\-demo/currencyservice:v0\\.10\\.999\":[^\\r\\n]*not found",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
         {
-          "tool_name": "GetAppYAML",
+          "tool_name": "GetResources",
           "arguments": {
-            "app_name": "currencyservice"
+            "namespace": "boutique",
+            "resource_type": [
+              "events",
+              "event"
+            ]
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "(?m)^[^\\r\\n]*\\bpod/currencyservice\\-7c7bd666d4\\-5jzs6[ \\t]+Failed to pull image \"us\\-central1\\-docker\\.pkg\\.dev/google\\-samples/microservices\\-demo/currencyservice:v0\\.10\\.999\":[^\\r\\n]*not found",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
         }
-      ]
+      ],
+      "description": "The failed pull identifies the configured image reference for currencyservice and the actual registry response."
     }
   ],
   "dependency_edges": [
@@ -92,18 +191,12 @@
       "from": "M1",
       "to": "M2",
       "relation": "precedes"
-    },
-    {
-      "from": "M2",
-      "to": "M3",
-      "relation": "precedes"
     }
   ],
   "completion_formula": {
     "all": [
       "M1",
-      "M2",
-      "M3"
+      "M2"
     ]
   }
 }

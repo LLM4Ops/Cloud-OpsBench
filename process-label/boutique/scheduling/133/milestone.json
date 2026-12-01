@@ -56,11 +56,12 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The target workload is Pending; where originally annotated, existing pod placement context is also observed."
     },
     {
       "id": "M2",
-      "role": "scheduler_reason",
+      "role": "referenced_pvc_unbound",
       "admissible_tool_uses": [
         {
           "tool_name": "DescribeResource",
@@ -74,63 +75,11 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The target redis-cart pod cannot be scheduled because its referenced redis-cart-pvc remains unbound."
     },
     {
       "id": "M3",
-      "role": "pvc_binding_state",
-      "admissible_tool_uses": [
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "pvc",
-              "persistentvolumeclaim",
-              "persistentvolumeclaims"
-            ]
-          },
-          "evidence_patterns": [
-            {
-              "kind": "literal",
-              "value": "redis-cart-pvc"
-            },
-            {
-              "kind": "literal",
-              "value": "Pending"
-            }
-          ]
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "pvc",
-              "persistentvolumeclaim",
-              "persistentvolumeclaims"
-            ],
-            "name": "redis-cart-pvc"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "pvc",
-              "persistentvolumeclaim",
-              "persistentvolumeclaims"
-            ],
-            "name": "redis-cart-pvc"
-          },
-          "evidence_patterns": []
-        }
-      ]
-    },
-    {
-      "id": "M4",
       "role": "root_cause_selector_discriminator",
       "admissible_tool_uses": [
         {
@@ -143,7 +92,6 @@
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "pv",
               "persistentvolume",
@@ -161,7 +109,6 @@
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "pv",
               "persistentvolume",
@@ -175,7 +122,6 @@
         {
           "tool_name": "DescribeResource",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "pv",
               "persistentvolume",
@@ -185,7 +131,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The corresponding constraint, binding, capacity, node or policy evidence is acquired."
     }
   ],
   "dependency_edges": [
@@ -198,19 +145,13 @@
       "from": "M2",
       "to": "M3",
       "relation": "precedes"
-    },
-    {
-      "from": "M3",
-      "to": "M4",
-      "relation": "precedes"
     }
   ],
   "completion_formula": {
     "all": [
       "M1",
       "M2",
-      "M3",
-      "M4"
+      "M3"
     ]
   }
 }

@@ -75,8 +75,22 @@
               "value": "<none>"
             }
           ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique",
+            "service_name": "frontend"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "failed to get ads: rpc error: code = Unavailable desc = connection error: desc ="
+            }
+          ]
         }
-      ]
+      ],
+      "description": "The target service exhibits a routing/connectivity symptom."
     },
     {
       "id": "M2a",
@@ -89,7 +103,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The complete application YAML exposes both sides of the selector/label mismatch."
     },
     {
       "id": "M2b",
@@ -135,7 +150,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The Service side of the selector/label relation is observed."
     },
     {
       "id": "M2c",
@@ -231,8 +247,31 @@
             "label_selector": "app=adservice"
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": [
+              "pod",
+              "pods",
+              "po"
+            ],
+            "name": "adservice-84dbdf99d-k9xjg"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "Labels:"
+            },
+            {
+              "kind": "literal",
+              "value": "app=adservice"
+            }
+          ]
         }
-      ]
+      ],
+      "description": "The backend side of the selector/label relation is observed for comparison."
     }
   ],
   "dependency_edges": [
@@ -247,7 +286,7 @@
       "relation": "precedes"
     },
     {
-      "from": "M2b",
+      "from": "M1",
       "to": "M2c",
       "relation": "precedes"
     }

@@ -17,7 +17,8 @@
           "arguments": {},
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "Performance alerts provide the observed metric anomalies and localization signals."
     },
     {
       "id": "M2",
@@ -70,7 +71,6 @@
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "nodes",
               "node"
@@ -117,14 +117,57 @@
           "arguments": {},
           "evidence_patterns": []
         }
+      ],
+      "description": "Kubernetes object, connectivity or cluster observations provide runtime/environment context."
+    },
+    {
+      "id": "M3",
+      "role": "code_scope_localization",
+      "description": "The available source files and their responsibilities for shippingservice are inspected to locate the relevant request-path implementation.",
+      "admissible_tool_uses": [
+        {
+          "tool_name": "ListCodeFiles",
+          "arguments": {
+            "app_name": "shippingservice"
+          },
+          "evidence_patterns": []
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "role": "relevant_request_path_source_inspection",
+      "description": "The shippingservice request-path implementation in main.go is inspected to assess a code-level explanation for the observed CPU or latency anomaly. This is bounded source evidence, not proof that the entire application is defect-free or that external injection occurred.",
+      "admissible_tool_uses": [
+        {
+          "tool_name": "GetSourceCode",
+          "arguments": {
+            "app_name": "shippingservice",
+            "file_path": "main.go"
+          },
+          "evidence_patterns": []
+        }
       ]
     }
   ],
-  "dependency_edges": [],
+  "dependency_edges": [
+    {
+      "from": "M1",
+      "to": "M3",
+      "relation": "precedes"
+    },
+    {
+      "from": "M3",
+      "to": "M4",
+      "relation": "precedes"
+    }
+  ],
   "completion_formula": {
     "all": [
       "M1",
-      "M2"
+      "M2",
+      "M3",
+      "M4"
     ]
   }
 }

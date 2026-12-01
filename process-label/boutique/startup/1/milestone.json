@@ -17,18 +17,88 @@
           "arguments": {
             "namespace": "boutique",
             "resource_type": [
+              "pods",
               "pod",
-              "pods"
+              "po"
             ]
           },
           "evidence_patterns": [
             {
-              "kind": "literal",
-              "value": "adservice"
+              "kind": "regex",
+              "value": "(?m)^adservice\\-7b5ff9bbd7\\-r2s5r[ \\t]+\\d+/\\d+[ \\t]+(?:ErrImagePull|ImagePullBackOff)\\b",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": [
+              "pods",
+              "pod",
+              "po"
+            ],
+            "name": "adservice-7b5ff9bbd7-r2s5r"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "(?m)^Name:[ \\t]+adservice\\-7b5ff9bbd7\\-r2s5r[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
             },
             {
               "kind": "regex",
-              "value": "ErrImagePull|ImagePullBackOff"
+              "value": "(?m)^Namespace:[ \\t]+boutique[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "(?m)^[ \\t]*Reason:[ \\t]+(?:ErrImagePull|ImagePullBackOff)\\b",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": [
+              "pods",
+              "pod",
+              "po"
+            ],
+            "name": "adservice-7b5ff9bbd7-r2s5r"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "(?m)^Name:[ \\t]+adservice\\-7b5ff9bbd7\\-r2s5r[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "(?m)^Namespace:[ \\t]+boutique[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "Failed to pull image \"ghost\\-registry\\.example\\.net/google\\-samples/microservices\\-demo/adservice:v0\\.10\\.3\":[^\\r\\n]*lookup ghost\\-registry\\.example\\.net(?:[ \\t]+on[ \\t]+[^\\r\\n:]+(?::\\d+)?)?:[ \\t]*(?:no such host|Temporary failure in name resolution)",
+              "flags": [
+                "case_sensitive"
+              ]
             }
           ]
         },
@@ -37,65 +107,83 @@
           "arguments": {
             "namespace": "boutique",
             "resource_type": [
-              "pod",
-              "pods"
-            ],
-            "label_selector": "app=adservice"
+              "events",
+              "event"
+            ]
           },
           "evidence_patterns": [
             {
-              "kind": "literal",
-              "value": "adservice"
-            },
-            {
               "kind": "regex",
-              "value": "ErrImagePull|ImagePullBackOff"
+              "value": "(?m)^[^\\r\\n]*\\bpod/adservice\\-7b5ff9bbd7\\-r2s5r[ \\t]+Failed to pull image \"ghost\\-registry\\.example\\.net/google\\-samples/microservices\\-demo/adservice:v0\\.10\\.3\":[^\\r\\n]*lookup ghost\\-registry\\.example\\.net(?:[ \\t]+on[ \\t]+[^\\r\\n:]+(?::\\d+)?)?:[ \\t]*(?:no such host|Temporary failure in name resolution)",
+              "flags": [
+                "case_sensitive"
+              ]
             }
           ]
         }
-      ]
+      ],
+      "description": "The target adservice pod fails to pull its image."
     },
     {
       "id": "M2",
-      "role": "image_pull_failure_reason",
+      "role": "specific_image_pull_failure",
       "admissible_tool_uses": [
         {
           "tool_name": "DescribeResource",
           "arguments": {
             "namespace": "boutique",
             "resource_type": [
+              "pods",
               "pod",
-              "pods"
+              "po"
             ],
             "name": "adservice-7b5ff9bbd7-r2s5r"
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "(?m)^Name:[ \\t]+adservice\\-7b5ff9bbd7\\-r2s5r[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "(?m)^Namespace:[ \\t]+boutique[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "Failed to pull image \"ghost\\-registry\\.example\\.net/google\\-samples/microservices\\-demo/adservice:v0\\.10\\.3\":[^\\r\\n]*lookup ghost\\-registry\\.example\\.net(?:[ \\t]+on[ \\t]+[^\\r\\n:]+(?::\\d+)?)?:[ \\t]*(?:no such host|Temporary failure in name resolution)",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
         },
         {
           "tool_name": "GetResources",
           "arguments": {
             "namespace": "boutique",
             "resource_type": [
-              "event",
-              "events"
+              "events",
+              "event"
             ]
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "(?m)^[^\\r\\n]*\\bpod/adservice\\-7b5ff9bbd7\\-r2s5r[ \\t]+Failed to pull image \"ghost\\-registry\\.example\\.net/google\\-samples/microservices\\-demo/adservice:v0\\.10\\.3\":[^\\r\\n]*lookup ghost\\-registry\\.example\\.net(?:[ \\t]+on[ \\t]+[^\\r\\n:]+(?::\\d+)?)?:[ \\t]*(?:no such host|Temporary failure in name resolution)",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
         }
-      ]
-    },
-    {
-      "id": "M3",
-      "role": "root_cause_configuration",
-      "admissible_tool_uses": [
-        {
-          "tool_name": "GetAppYAML",
-          "arguments": {
-            "app_name": "adservice"
-          },
-          "evidence_patterns": []
-        }
-      ]
+      ],
+      "description": "The configured image for adservice cannot be pulled because its registry hostname cannot be resolved."
     }
   ],
   "dependency_edges": [
@@ -103,18 +191,12 @@
       "from": "M1",
       "to": "M2",
       "relation": "precedes"
-    },
-    {
-      "from": "M2",
-      "to": "M3",
-      "relation": "precedes"
     }
   ],
   "completion_formula": {
     "all": [
       "M1",
-      "M2",
-      "M3"
+      "M2"
     ]
   }
 }

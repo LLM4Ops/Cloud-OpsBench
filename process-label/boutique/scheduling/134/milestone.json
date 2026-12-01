@@ -56,7 +56,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The target workload is Pending; where originally annotated, existing pod placement context is also observed."
     },
     {
       "id": "M2",
@@ -74,7 +75,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The scheduler reports the concrete reason the target pod cannot be placed."
     },
     {
       "id": "M3",
@@ -131,7 +133,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The corresponding constraint, binding, capacity, node or policy evidence is acquired."
     },
     {
       "id": "M4",
@@ -147,7 +150,6 @@
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "pv",
               "persistentvolume",
@@ -172,7 +174,6 @@
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "pv",
               "persistentvolume",
@@ -185,7 +186,6 @@
         {
           "tool_name": "DescribeResource",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "pv",
               "persistentvolume",
@@ -195,7 +195,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The actual node labels or volume properties discriminate the specific scheduling cause."
     }
   ],
   "dependency_edges": [
@@ -210,7 +211,7 @@
       "relation": "precedes"
     },
     {
-      "from": "M3",
+      "from": "M2",
       "to": "M4",
       "relation": "precedes"
     }

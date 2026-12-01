@@ -11,7 +11,57 @@
     {
       "id": "M0",
       "role": "initial_service_level_symptom",
+      "description": "The adservice service is unreachable or has no serving endpoints.",
       "admissible_tool_uses": [
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "resource_type": "services",
+            "name": "adservice",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": "endpoints",
+            "name": [
+              "",
+              null
+            ]
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "adservice"
+            }
+          ]
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "resource_type": "endpoints",
+            "name": "adservice",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "endpoints",
+            "name": "adservice",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "adservice"
+            }
+          ]
+        },
         {
           "tool_name": "GetErrorLogs",
           "arguments": {
@@ -23,64 +73,121 @@
         {
           "tool_name": "CheckServiceConnectivity",
           "arguments": {
-            "namespace": "boutique",
             "service_name": "adservice",
-            "port": 9555
+            "port": 9555,
+            "namespace": "boutique"
           },
           "evidence_patterns": []
         },
         {
-          "tool_name": "GetResources",
+          "tool_name": "GetRecentLogs",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "endpoints",
-              "endpoint",
-              "ep"
-            ],
-            "name": "adservice"
+            "service_name": "frontend"
           },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "endpoints",
-              "endpoint",
-              "ep"
-            ]
-          },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "failed to get ads: rpc error: code = Unavailable desc = connection error: desc ="
+            }
+          ]
         }
       ]
     },
     {
       "id": "M1",
       "role": "primary_workload_creation_symptom",
+      "description": "The adservice workload has no successfully created pods despite desired replicas.",
       "admissible_tool_uses": [
         {
           "tool_name": "GetResources",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
+            "resource_type": "deployments",
+            "name": [
+              "",
+              null
             ]
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "adservice"
+            }
+          ]
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "resource_type": "deployments",
+            "name": "adservice",
+            "namespace": "boutique"
           },
           "evidence_patterns": []
         },
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
+            "resource_type": "deployments",
+            "name": "adservice",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "adservice"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "replicasets",
+            "name": [
+              "",
+              null
             ],
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "adservice-6f86c56644"
+            }
+          ]
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "resource_type": "replicasets",
+            "name": "adservice-6f86c56644",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "replicasets",
+            "name": "adservice-6f86c56644",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "adservice-6f86c56644"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "pods",
+            "name": [
+              "",
+              null
+            ],
+            "namespace": "boutique",
             "label_selector": "app=adservice"
           },
           "evidence_patterns": []
@@ -88,69 +195,64 @@
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "pods",
-              "pod"
+            "resource_type": "deployments",
+            "name": [
+              "",
+              null
             ],
+            "namespace": "boutique",
             "label_selector": "app=adservice"
           },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
-            ],
-            "name": "adservice"
-          },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "adservice"
+            }
+          ]
         },
         {
           "tool_name": "GetResources",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "replicasets",
-              "replicaset",
-              "rs"
+            "resource_type": "events",
+            "name": [
+              "",
+              null
             ]
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "adservice-6f86c56644"
+            }
+          ]
         },
         {
-          "tool_name": "DescribeResource",
+          "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "replicasets",
-              "replicaset",
-              "rs"
-            ],
-            "name": "adservice-6f86c56644"
+            "resource_type": "deployments",
+            "namespace": "boutique"
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "adservice"
+            }
+          ]
         }
       ]
     },
     {
       "id": "M2",
-      "role": "admission_denial",
+      "role": "root_cause_mechanism",
+      "description": "The adservice workload references missing ServiceAccount boutique/services, preventing pod creation.",
       "admissible_tool_uses": [
         {
           "tool_name": "DescribeResource",
           "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "replicasets",
-              "replicaset",
-              "rs"
-            ],
-            "name": "adservice-6f86c56644"
+            "resource_type": "replicasets",
+            "name": "adservice-6f86c56644",
+            "namespace": "boutique"
           },
           "evidence_patterns": []
         },
@@ -158,50 +260,86 @@
           "tool_name": "GetResources",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "events",
-              "event"
+            "resource_type": "events",
+            "name": [
+              "",
+              null
             ]
           },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
-            ],
-            "name": "adservice"
-          },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "adservice-6f86c56644"
+            }
+          ]
         }
-      ]
-    },
-    {
-      "id": "M3",
-      "role": "root_cause_configuration_confirmation",
-      "admissible_tool_uses": [
+      ],
+      "admissible_evidence_groups": [
         {
-          "tool_name": "GetAppYAML",
-          "arguments": {
-            "app_name": "adservice"
-          },
-          "evidence_patterns": []
+          "tool_uses": [
+            {
+              "tool_name": "GetAppYAML",
+              "arguments": {
+                "app_name": "adservice"
+              },
+              "evidence_patterns": []
+            },
+            {
+              "tool_name": "GetResources",
+              "arguments": {
+                "resource_type": [
+                  "serviceaccounts",
+                  "serviceaccount",
+                  "sa"
+                ],
+                "name": [
+                  "",
+                  null
+                ],
+                "namespace": "boutique"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "literal",
+                  "value": "default"
+                }
+              ]
+            }
+          ]
         },
         {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "serviceaccounts",
-              "serviceaccount",
-              "sa"
-            ]
-          },
-          "evidence_patterns": []
+          "tool_uses": [
+            {
+              "tool_name": "DescribeResource",
+              "arguments": {
+                "namespace": "boutique",
+                "resource_type": "deployments",
+                "name": "adservice"
+              },
+              "evidence_patterns": []
+            },
+            {
+              "tool_name": "GetResources",
+              "arguments": {
+                "resource_type": [
+                  "serviceaccounts",
+                  "serviceaccount",
+                  "sa"
+                ],
+                "name": [
+                  "",
+                  null
+                ],
+                "namespace": "boutique"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "literal",
+                  "value": "default"
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -216,19 +354,13 @@
       "from": "M1",
       "to": "M2",
       "relation": "precedes"
-    },
-    {
-      "from": "M2",
-      "to": "M3",
-      "relation": "precedes"
     }
   ],
   "completion_formula": {
     "all": [
       "M0",
       "M1",
-      "M2",
-      "M3"
+      "M2"
     ]
   }
 }

@@ -56,7 +56,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The target workload is Pending; where originally annotated, existing pod placement context is also observed."
     },
     {
       "id": "M2",
@@ -94,7 +95,8 @@
             }
           ]
         }
-      ]
+      ],
+      "description": "The scheduler reports the concrete reason the target pod cannot be placed."
     },
     {
       "id": "M3",
@@ -112,7 +114,8 @@
           "arguments": {},
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The corresponding constraint, binding, capacity, node or policy evidence is acquired."
     }
   ],
   "dependency_edges": [

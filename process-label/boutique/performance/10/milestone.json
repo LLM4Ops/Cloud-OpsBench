@@ -17,7 +17,8 @@
           "arguments": {},
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "Performance alerts supply observed anomalies and localization signals; these signals do not by themselves establish a unique injected cause."
     },
     {
       "id": "M2",
@@ -70,7 +71,6 @@
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "nodes",
               "node"
@@ -117,7 +117,8 @@
           "arguments": {},
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "Kubernetes object/connectivity/cluster observations provide runtime context for the Redis performance anomaly."
     }
   ],
   "dependency_edges": [],

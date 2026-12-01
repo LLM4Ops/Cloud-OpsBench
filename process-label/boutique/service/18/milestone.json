@@ -75,8 +75,22 @@
               "value": "<none>"
             }
           ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique",
+            "service_name": "frontend"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "could not retrieve currencies: rpc error: code = Unavailable desc = connection error: desc ="
+            }
+          ]
         }
-      ]
+      ],
+      "description": "The target service exhibits a routing/connectivity symptom."
     },
     {
       "id": "M2a",
@@ -89,7 +103,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The complete application YAML exposes both sides of the port mapping mismatch."
     },
     {
       "id": "M2b",
@@ -108,7 +123,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The Service side of the port mapping relation is observed."
     },
     {
       "id": "M2c",
@@ -152,7 +168,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The backend side of the port mapping relation is observed for comparison."
     }
   ],
   "dependency_edges": [
@@ -167,7 +184,7 @@
       "relation": "precedes"
     },
     {
-      "from": "M2b",
+      "from": "M1",
       "to": "M2c",
       "relation": "precedes"
     }

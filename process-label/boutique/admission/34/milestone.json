@@ -13,14 +13,6 @@
       "role": "initial_service_level_symptom",
       "admissible_tool_uses": [
         {
-          "tool_name": "GetErrorLogs",
-          "arguments": {
-            "namespace": "boutique",
-            "service_name": "frontend"
-          },
-          "evidence_patterns": []
-        },
-        {
           "tool_name": "CheckServiceConnectivity",
           "arguments": {
             "namespace": "boutique",
@@ -29,30 +21,11 @@
           },
           "evidence_patterns": [
             {
-              "kind": "literal",
-              "value": "Connection Failed"
-            }
-          ]
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "endpoints",
-              "endpoint",
-              "ep"
-            ],
-            "name": "cartservice"
-          },
-          "evidence_patterns": [
-            {
-              "kind": "literal",
-              "value": "cartservice"
-            },
-            {
-              "kind": "literal",
-              "value": "<none>"
+              "kind": "regex",
+              "value": "\\A\\s*Connection Failed\\s*\\Z",
+              "flags": [
+                "case_sensitive"
+              ]
             }
           ]
         },
@@ -68,16 +41,116 @@
           },
           "evidence_patterns": [
             {
-              "kind": "literal",
-              "value": "cartservice"
+              "kind": "regex",
+              "value": "(?m)^cartservice[ \\t]+<none>(?:[ \\t]|$)",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": [
+              "endpoints",
+              "endpoint",
+              "ep"
+            ],
+            "name": "cartservice"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "(?m)^Name:[ \\t]+cartservice[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
             },
             {
-              "kind": "literal",
-              "value": "<none>"
+              "kind": "regex",
+              "value": "(?m)^Namespace:[ \\t]+boutique[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "(?m)^Subsets:[ \\t]*(?:<none>)?[ \\t]*\\r?\\nEvents:",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": [
+              "services",
+              "service",
+              "svc"
+            ],
+            "name": "cartservice"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "(?m)^Name:[ \\t]+cartservice[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "(?m)^Namespace:[ \\t]+boutique[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "(?m)^Endpoints:[ \\t]*(?:<none>)?[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
+        {
+          "tool_name": "GetErrorLogs",
+          "arguments": {
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "(?:10\\.68\\.65\\.162|cartservice(?:\\.boutique(?:\\.svc(?:\\.cluster\\.local)?)?)?):7070\\b[^\\r\\n]{0,100}(?:connection refused|connection timed out|ConnectTimeout)",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "(?:10\\.68\\.65\\.162|cartservice(?:\\.boutique(?:\\.svc(?:\\.cluster\\.local)?)?)?):7070\\b[^\\r\\n]{0,100}(?:connection refused|connection timed out|ConnectTimeout)",
+              "flags": [
+                "case_sensitive"
+              ]
             }
           ]
         }
-      ]
+      ],
+      "description": "The cartservice service is unreachable or has no serving endpoints; a target-specific client error is also sufficient."
     },
     {
       "id": "M1",
@@ -155,21 +228,15 @@
           },
           "evidence_patterns": [
             {
-              "kind": "literal",
-              "value": "Name:                   cartservice"
+              "kind": "regex",
+              "value": "(?m)^Name:[ \\t]+cartservice[ \\t]*$"
             },
             {
-              "kind": "literal",
-              "value": "ReplicaFailure   True    FailedCreate"
+              "kind": "regex",
+              "value": "\\bReplicaFailure[ \\t]+True[ \\t]+FailedCreate\\b"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "M2",
-      "role": "admission_denial_symptom",
-      "admissible_tool_uses": [
+        },
         {
           "tool_name": "DescribeResource",
           "arguments": {
@@ -183,20 +250,25 @@
           },
           "evidence_patterns": [
             {
-              "kind": "literal",
-              "value": "cartservice-79b49f5555"
-            },
-            {
-              "kind": "literal",
-              "value": "FailedCreate"
-            },
-            {
-              "kind": "literal",
-              "value": "exceeded quota: boutique-quota"
+              "kind": "regex",
+              "value": "(?m)^Name:[ \\t]+cartservice\\-79b49f5555[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
             },
             {
               "kind": "regex",
-              "value": "pods=\\d+"
+              "value": "(?m)^Namespace:[ \\t]+boutique[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "Error creating:[ \\t]*pods[ \\t]+[\\\\'\"]*cartservice\\-79b49f5555-[a-z0-9]+[\\\\'\"]*[ \\t]+is forbidden:[ \\t]*exceeded quota:[ \\t]*boutique\\-quota,[ \\t]*requested:[ \\t]*pods=",
+              "flags": [
+                "case_sensitive"
+              ]
             }
           ]
         },
@@ -211,79 +283,11 @@
           },
           "evidence_patterns": [
             {
-              "kind": "literal",
-              "value": "cartservice"
-            },
-            {
-              "kind": "literal",
-              "value": "FailedCreate"
-            },
-            {
-              "kind": "literal",
-              "value": "exceeded quota: boutique-quota"
-            },
-            {
               "kind": "regex",
-              "value": "pods=\\d+"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "M3",
-      "role": "root_cause_quota_state",
-      "admissible_tool_uses": [
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "resourcequota",
-              "resourcequotas",
-              "quota",
-              "quotas"
-            ],
-            "name": "boutique-quota"
-          },
-          "evidence_patterns": [
-            {
-              "kind": "literal",
-              "value": "boutique-quota"
-            },
-            {
-              "kind": "literal",
-              "value": "pods"
-            },
-            {
-              "kind": "regex",
-              "value": "pods:\\s*\\d+/\\d+"
-            }
-          ]
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "resourcequota",
-              "resourcequotas",
-              "quota",
-              "quotas"
-            ]
-          },
-          "evidence_patterns": [
-            {
-              "kind": "literal",
-              "value": "boutique-quota"
-            },
-            {
-              "kind": "literal",
-              "value": "pods"
-            },
-            {
-              "kind": "regex",
-              "value": "pods:\\s*\\d+/\\d+"
+              "value": "Error creating:[ \\t]*pods[ \\t]+[\\\\'\"]*cartservice\\-79b49f5555-[a-z0-9]+[\\\\'\"]*[ \\t]+is forbidden:[ \\t]*exceeded quota:[ \\t]*boutique\\-quota,[ \\t]*requested:[ \\t]*pods=",
+              "flags": [
+                "case_sensitive"
+              ]
             }
           ]
         },
@@ -292,29 +296,99 @@
           "arguments": {
             "namespace": "boutique",
             "resource_type": [
-              "resourcequota",
-              "resourcequotas",
-              "quota",
-              "quotas"
+              "replicasets",
+              "replicaset",
+              "rs"
             ],
-            "name": "boutique-quota"
+            "name": "cartservice-79b49f5555"
           },
           "evidence_patterns": [
             {
-              "kind": "literal",
-              "value": "boutique-quota"
-            },
-            {
-              "kind": "literal",
-              "value": "pods"
+              "kind": "regex",
+              "value": "(?m)^Name:[ \\t]+cartservice\\-79b49f5555[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
             },
             {
               "kind": "regex",
-              "value": "pods\\s+\\d+\\s+\\d+"
+              "value": "(?m)^Namespace:[ \\t]+boutique[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "(?m)^Replicas:[ \\t]+0 current[ \\t]*/[ \\t]*[1-9]\\d* desired",
+              "flags": [
+                "case_sensitive"
+              ]
             }
           ]
         }
-      ]
+      ],
+      "description": "The cartservice workload has missing/unavailable replicas or failed pod creation."
+    },
+    {
+      "id": "M2",
+      "role": "root_cause_quota_rejection",
+      "admissible_tool_uses": [
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": [
+              "replicasets",
+              "replicaset",
+              "rs"
+            ],
+            "name": "cartservice-79b49f5555"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "(?m)^Name:[ \\t]+cartservice\\-79b49f5555[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "(?m)^Namespace:[ \\t]+boutique[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "Error creating:[ \\t]*pods[ \\t]+[\\\\'\"]*cartservice\\-79b49f5555-[a-z0-9]+[\\\\'\"]*[ \\t]+is forbidden:[ \\t]*exceeded quota:[ \\t]*boutique\\-quota,[ \\t]*requested:[ \\t]*pods=",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": [
+              "events",
+              "event"
+            ]
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "Error creating:[ \\t]*pods[ \\t]+[\\\\'\"]*cartservice\\-79b49f5555-[a-z0-9]+[\\\\'\"]*[ \\t]+is forbidden:[ \\t]*exceeded quota:[ \\t]*boutique\\-quota,[ \\t]*requested:[ \\t]*pods=",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        }
+      ],
+      "description": "The namespace pod-count quota prevents creation of the target workload's pods. The explicit rejection identifies the constrained resource and explains the insufficient quota."
     }
   ],
   "dependency_edges": [
@@ -327,19 +401,13 @@
       "from": "M1",
       "to": "M2",
       "relation": "precedes"
-    },
-    {
-      "from": "M2",
-      "to": "M3",
-      "relation": "precedes"
     }
   ],
   "completion_formula": {
     "all": [
       "M0",
       "M1",
-      "M2",
-      "M3"
+      "M2"
     ]
   }
 }

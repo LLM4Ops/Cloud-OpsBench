@@ -55,6 +55,23 @@
             "name": "ts-security-service"
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "namespace": "train-ticket",
+            "resource_type": [
+              "endpoints",
+              "endpoint",
+              "ep"
+            ]
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "ts-security-service "
+            }
+          ]
         }
       ]
     },
@@ -69,6 +86,32 @@
             "service_name": "ts-security-service"
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "train-ticket",
+            "service_name": "ts-security-service"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "UnknownHostException"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "train-ticket",
+            "service_name": "ts-security-service"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "lookup istiod.istio-system.svc"
+            }
+          ]
         }
       ]
     },

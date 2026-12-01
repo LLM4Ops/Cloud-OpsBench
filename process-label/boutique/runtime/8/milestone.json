@@ -136,11 +136,12 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The shippingservice container restarts or its workload becomes unavailable."
     },
     {
       "id": "M2",
-      "role": "probe_failure_evidence",
+      "role": "runtime_failure_and_configuration",
       "admissible_tool_uses": [
         {
           "tool_name": "DescribeResource",
@@ -154,46 +155,8 @@
           },
           "evidence_patterns": []
         }
-      ]
-    },
-    {
-      "id": "M3",
-      "role": "root_cause_probe_configuration",
-      "admissible_tool_uses": [
-        {
-          "tool_name": "GetAppYAML",
-          "arguments": {
-            "app_name": "shippingservice"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "resource_type": [
-              "deploy",
-              "deployment",
-              "deployments"
-            ],
-            "name": "shippingservice",
-            "namespace": "boutique"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "resource_type": [
-              "rs",
-              "replicaset",
-              "replicasets"
-            ],
-            "name": "shippingservice-dcf97c8fd",
-            "namespace": "boutique"
-          },
-          "evidence_patterns": []
-        }
-      ]
+      ],
+      "description": "The shippingservice liveness probe uses HTTP against a gRPC service port, with a corresponding malformed HTTP failure. Probe parameters and failure evidence are considered together."
     }
   ],
   "dependency_edges": [
@@ -201,18 +164,12 @@
       "from": "M1",
       "to": "M2",
       "relation": "precedes"
-    },
-    {
-      "from": "M2",
-      "to": "M3",
-      "relation": "precedes"
     }
   ],
   "completion_formula": {
     "all": [
       "M1",
-      "M2",
-      "M3"
+      "M2"
     ]
   }
 }

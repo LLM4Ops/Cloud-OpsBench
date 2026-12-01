@@ -68,7 +68,8 @@
             }
           ]
         }
-      ]
+      ],
+      "description": "The target service exhibits a routing/connectivity symptom."
     },
     {
       "id": "M2a",
@@ -81,7 +82,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The complete application YAML exposes both sides of the selector/label mismatch."
     },
     {
       "id": "M2b",
@@ -127,7 +129,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The Service side of the selector/label relation is observed."
     },
     {
       "id": "M2c",
@@ -223,8 +226,31 @@
             "label_selector": "app=frontend"
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": [
+              "pod",
+              "pods",
+              "po"
+            ],
+            "name": "frontend-657dd795f-6r4kt"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "Labels:"
+            },
+            {
+              "kind": "literal",
+              "value": "app=frontend"
+            }
+          ]
         }
-      ]
+      ],
+      "description": "The backend side of the selector/label relation is observed for comparison."
     }
   ],
   "dependency_edges": [
@@ -239,7 +265,7 @@
       "relation": "precedes"
     },
     {
-      "from": "M2b",
+      "from": "M1",
       "to": "M2c",
       "relation": "precedes"
     }

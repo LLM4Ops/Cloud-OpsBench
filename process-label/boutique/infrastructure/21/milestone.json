@@ -44,7 +44,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The workload remains Pending with no assigned node."
     },
     {
       "id": "M2",
@@ -53,7 +54,6 @@
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "nodes",
               "node"
@@ -66,7 +66,8 @@
           "arguments": {},
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "Node/cluster observations supply availability and capacity context for the scheduling-layer investigation."
     },
     {
       "id": "M3",
@@ -80,7 +81,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The kube-scheduler service status on master directly identifies the stopped scheduling component."
     }
   ],
   "dependency_edges": [
