@@ -30,6 +30,23 @@
             "service_name": "cartservice"
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique",
+            "service_name": "cartservice"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "GetCartAsync called with userId=(?=\\s*(?:$|\\\\n|[\\r\\n\\x27\\x22\\],]))",
+              "flags": [
+                "multiline",
+                "case_sensitive"
+              ]
+            }
+          ]
         }
       ]
     },

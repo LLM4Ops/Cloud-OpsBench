@@ -30,6 +30,45 @@
             "service_name": "frontend"
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique",
+            "service_name": "frontend"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "could not retrieve product: rpc error: code = NotFound desc = no product with ID 6E92ZMYYFZ"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique",
+            "service_name": "frontend"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "could not retrieve product: rpc error: code = Canceled desc = context canceled"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique",
+            "service_name": "frontend"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "could not retrieve products: rpc error: code = Canceled desc = context canceled"
+            }
+          ]
         }
       ]
     },

@@ -17,7 +17,8 @@
           "arguments": {},
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "Performance alerts supply observed anomalies and localization signals; these signals do not by themselves establish a unique injected cause."
     },
     {
       "id": "M2",
@@ -70,7 +71,6 @@
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "nodes",
               "node"
@@ -117,14 +117,57 @@
           "arguments": {},
           "evidence_patterns": []
         }
+      ],
+      "description": "Kubernetes object/connectivity/cluster observations provide runtime and environment context."
+    },
+    {
+      "id": "M3",
+      "role": "code_scope_localization",
+      "description": "The available code files and responsibilities of emailservice are inspected to locate request-path implementations.",
+      "admissible_tool_uses": [
+        {
+          "tool_name": "ListCodeFiles",
+          "arguments": {
+            "app_name": "emailservice"
+          },
+          "evidence_patterns": []
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "role": "relevant_request_path_source_inspection",
+      "description": "The relevant emailservice request-path source is inspected to assess code-level CPU or latency explanations. Reviewed scope: email_server.py. This is bounded implementation evidence, not proof of the absence of all defects or of external injection.",
+      "admissible_tool_uses": [
+        {
+          "tool_name": "GetSourceCode",
+          "arguments": {
+            "app_name": "emailservice",
+            "file_path": "email_server.py"
+          },
+          "evidence_patterns": []
+        }
       ]
     }
   ],
-  "dependency_edges": [],
+  "dependency_edges": [
+    {
+      "from": "M1",
+      "to": "M3",
+      "relation": "precedes"
+    },
+    {
+      "from": "M3",
+      "to": "M4",
+      "relation": "precedes"
+    }
+  ],
   "completion_formula": {
     "all": [
       "M1",
-      "M2"
+      "M2",
+      "M3",
+      "M4"
     ]
   }
 }

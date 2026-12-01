@@ -30,6 +30,23 @@
             "service_name": "cartservice"
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique",
+            "service_name": "cartservice"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "AddItemAsync called with userId=[A-Z0-9]{10}, productId=[0-9a-f-]{36}",
+              "flags": [
+                "multiline",
+                "case_sensitive"
+              ]
+            }
+          ]
         }
       ]
     },

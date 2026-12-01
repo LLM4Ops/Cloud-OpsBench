@@ -53,6 +53,154 @@
           },
           "evidence_patterns": []
         }
+      ],
+      "admissible_evidence_groups": [
+        {
+          "tool_uses": [
+            {
+              "tool_name": "GetAppYAML",
+              "arguments": {
+                "app_name": "ts-gateway-service"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "literal",
+                  "value": "proxy.istio.io/config"
+                },
+                {
+                  "kind": "regex",
+                  "value": "statusPort\\D{0,16}18888\\b"
+                }
+              ]
+            },
+            {
+              "tool_name": "GetErrorLogs",
+              "arguments": {
+                "namespace": "train-ticket",
+                "service_name": "ts-gateway-service"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "regex",
+                  "value": "\\bPort\\s+18888\\s+(?:was|is)\\s+already\\s+in\\s+use\\b"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tool_uses": [
+            {
+              "tool_name": "GetAppYAML",
+              "arguments": {
+                "app_name": "ts-gateway-service"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "literal",
+                  "value": "proxy.istio.io/config"
+                },
+                {
+                  "kind": "regex",
+                  "value": "statusPort\\D{0,16}18888\\b"
+                }
+              ]
+            },
+            {
+              "tool_name": "GetRecentLogs",
+              "arguments": {
+                "namespace": "train-ticket",
+                "service_name": "ts-gateway-service"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "regex",
+                  "value": "\\bPort\\s+18888\\s+(?:was|is)\\s+already\\s+in\\s+use\\b"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tool_uses": [
+            {
+              "tool_name": "GetResources",
+              "arguments": {
+                "namespace": "train-ticket",
+                "resource_type": [
+                  "deployment",
+                  "deployments",
+                  "deploy"
+                ],
+                "name": "ts-gateway-service",
+                "output_yaml": true
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "literal",
+                  "value": "proxy.istio.io/config"
+                },
+                {
+                  "kind": "regex",
+                  "value": "statusPort\\D{0,16}18888\\b"
+                }
+              ]
+            },
+            {
+              "tool_name": "GetErrorLogs",
+              "arguments": {
+                "namespace": "train-ticket",
+                "service_name": "ts-gateway-service"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "regex",
+                  "value": "\\bPort\\s+18888\\s+(?:was|is)\\s+already\\s+in\\s+use\\b"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tool_uses": [
+            {
+              "tool_name": "GetResources",
+              "arguments": {
+                "namespace": "train-ticket",
+                "resource_type": [
+                  "deployment",
+                  "deployments",
+                  "deploy"
+                ],
+                "name": "ts-gateway-service",
+                "output_yaml": true
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "literal",
+                  "value": "proxy.istio.io/config"
+                },
+                {
+                  "kind": "regex",
+                  "value": "statusPort\\D{0,16}18888\\b"
+                }
+              ]
+            },
+            {
+              "tool_name": "GetRecentLogs",
+              "arguments": {
+                "namespace": "train-ticket",
+                "service_name": "ts-gateway-service"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "regex",
+                  "value": "\\bPort\\s+18888\\s+(?:was|is)\\s+already\\s+in\\s+use\\b"
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -85,7 +233,7 @@
       "relation": "precedes"
     },
     {
-      "from": "M1",
+      "from": "M0",
       "to": "M2",
       "relation": "precedes"
     }

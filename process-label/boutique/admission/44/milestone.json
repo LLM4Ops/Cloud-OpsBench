@@ -13,21 +13,21 @@
       "role": "initial_service_level_symptom",
       "admissible_tool_uses": [
         {
-          "tool_name": "GetErrorLogs",
-          "arguments": {
-            "namespace": "boutique",
-            "service_name": "frontend"
-          },
-          "evidence_patterns": []
-        },
-        {
           "tool_name": "CheckServiceConnectivity",
           "arguments": {
             "namespace": "boutique",
             "service_name": "adservice",
             "port": 9555
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "\\A\\s*Connection Failed\\s*\\Z",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
         },
         {
           "tool_name": "GetResources",
@@ -39,7 +39,15 @@
               "ep"
             ]
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "\\A(?=NAME[ \\t])(?=.*(?m:^cartservice[ \\t]))(?=.*(?m:^checkoutservice[ \\t]))(?=.*(?m:^currencyservice[ \\t]))(?=.*(?m:^emailservice[ \\t]))(?=.*(?m:^frontend[ \\t]))(?=.*(?m:^frontend\\-external[ \\t]))(?=.*(?m:^paymentservice[ \\t]))(?=.*(?m:^productcatalogservice[ \\t]))(?=.*(?m:^recommendationservice[ \\t]))(?=.*(?m:^redis\\-cart[ \\t]))(?=.*(?m:^shippingservice[ \\t]))(?!.*(?m:^adservice[ \\t]))",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
         },
         {
           "tool_name": "GetResources",
@@ -50,12 +58,20 @@
               "endpoint",
               "ep"
             ],
-            "output_wide": true
+            "name": "adservice"
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "\\A\\s*Error from server \\(NotFound\\): endpoints?[ \\t]+[\\\\'\"]*adservice[\\\\'\"]*[ \\t]+not found\\s*\\Z",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
         },
         {
-          "tool_name": "GetResources",
+          "tool_name": "DescribeResource",
           "arguments": {
             "namespace": "boutique",
             "resource_type": [
@@ -63,11 +79,137 @@
               "endpoint",
               "ep"
             ],
-            "show_labels": true
+            "name": "adservice"
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "\\A\\s*Error from server \\(NotFound\\): endpoints?[ \\t]+[\\\\'\"]*adservice[\\\\'\"]*[ \\t]+not found\\s*\\Z",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": [
+              "services",
+              "service",
+              "svc"
+            ],
+            "name": "adservice"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "\\A\\s*Error from server \\(NotFound\\): services?[ \\t]+[\\\\'\"]*adservice[\\\\'\"]*[ \\t]+not found\\s*\\Z",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": [
+              "services",
+              "service",
+              "svc"
+            ],
+            "name": "adservice"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "\\A\\s*Error from server \\(NotFound\\): services?[ \\t]+[\\\\'\"]*adservice[\\\\'\"]*[ \\t]+not found\\s*\\Z",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": [
+              "services",
+              "service",
+              "svc"
+            ]
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "\\A(?=NAME[ \\t])(?=.*(?m:^cartservice[ \\t]))(?=.*(?m:^checkoutservice[ \\t]))(?=.*(?m:^currencyservice[ \\t]))(?=.*(?m:^emailservice[ \\t]))(?=.*(?m:^frontend[ \\t]))(?=.*(?m:^frontend\\-external[ \\t]))(?=.*(?m:^paymentservice[ \\t]))(?=.*(?m:^productcatalogservice[ \\t]))(?=.*(?m:^recommendationservice[ \\t]))(?=.*(?m:^redis\\-cart[ \\t]))(?=.*(?m:^shippingservice[ \\t]))(?!.*(?m:^adservice[ \\t]))",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": [
+              "services",
+              "service",
+              "svc"
+            ],
+            "label_selector": "app=adservice",
+            "name": [
+              "",
+              null
+            ]
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "\\A\\s*(?:No resources found(?: in boutique namespace)?\\.?)?\\s*\\Z",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
+        {
+          "tool_name": "GetErrorLogs",
+          "arguments": {
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "lookup adservice(?:\\.boutique(?:\\.svc(?:\\.cluster\\.local)?)?)?[ \\t]+on[ \\t]+[^\\r\\n]{0,100}no such host",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "lookup adservice(?:\\.boutique(?:\\.svc(?:\\.cluster\\.local)?)?)?[ \\t]+on[ \\t]+[^\\r\\n]{0,100}no such host",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
         }
-      ]
+      ],
+      "description": "The adservice service cannot be reached/resolved or its service-discovery object/endpoints are absent."
     },
     {
       "id": "M1",
@@ -84,10 +226,18 @@
             ],
             "name": "adservice"
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "\\A\\s*Error from server \\(NotFound\\): services?[ \\t]+[\\\\'\"]*adservice[\\\\'\"]*[ \\t]+not found\\s*\\Z",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
         },
         {
-          "tool_name": "GetResources",
+          "tool_name": "DescribeResource",
           "arguments": {
             "namespace": "boutique",
             "resource_type": [
@@ -95,9 +245,17 @@
               "service",
               "svc"
             ],
-            "label_selector": "app=adservice"
+            "name": "adservice"
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "\\A\\s*Error from server \\(NotFound\\): services?[ \\t]+[\\\\'\"]*adservice[\\\\'\"]*[ \\t]+not found\\s*\\Z",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
         },
         {
           "tool_name": "GetResources",
@@ -109,50 +267,107 @@
               "svc"
             ]
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "\\A(?=NAME[ \\t])(?=.*(?m:^cartservice[ \\t]))(?=.*(?m:^checkoutservice[ \\t]))(?=.*(?m:^currencyservice[ \\t]))(?=.*(?m:^emailservice[ \\t]))(?=.*(?m:^frontend[ \\t]))(?=.*(?m:^frontend\\-external[ \\t]))(?=.*(?m:^paymentservice[ \\t]))(?=.*(?m:^productcatalogservice[ \\t]))(?=.*(?m:^recommendationservice[ \\t]))(?=.*(?m:^redis\\-cart[ \\t]))(?=.*(?m:^shippingservice[ \\t]))(?!.*(?m:^adservice[ \\t]))",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": [
+              "services",
+              "service",
+              "svc"
+            ],
+            "label_selector": "app=adservice",
+            "name": [
+              "",
+              null
+            ]
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "\\A\\s*(?:No resources found(?: in boutique namespace)?\\.?)?\\s*\\Z",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
         }
-      ]
+      ],
+      "description": "The expected Service adservice is absent in boutique."
     },
     {
       "id": "M2",
       "role": "root_cause_quota_state",
       "admissible_tool_uses": [
         {
+          "tool_name": "GetResources",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": [
+              "resourcequota",
+              "resourcequotas",
+              "quota",
+              "quotas"
+            ]
+          },
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "(?m)^service\\-count\\-quota[ \\t]+[^\\r\\n]*\\bservices:[ \\t]*[^\\s/]+/[^\\s/]+",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
+        },
+        {
           "tool_name": "DescribeResource",
           "arguments": {
             "namespace": "boutique",
             "resource_type": [
               "resourcequota",
-              "resourcequotas"
+              "resourcequotas",
+              "quota",
+              "quotas"
             ],
             "name": "service-count-quota"
           },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "resourcequota",
-              "resourcequotas"
-            ]
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "resourcequota",
-              "resourcequotas"
-            ],
-            "name": "service-count-quota"
-          },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "regex",
+              "value": "(?m)^Name:[ \\t]+service\\-count\\-quota[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "(?m)^Namespace:[ \\t]+boutique[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            },
+            {
+              "kind": "regex",
+              "value": "(?m)^services[ \\t]+\\S+[ \\t]+\\S+[ \\t]*$",
+              "flags": [
+                "case_sensitive"
+              ]
+            }
+          ]
         }
-      ]
+      ],
+      "description": "The services usage and hard limit of ResourceQuota service-count-quota are observed."
     }
   ],
   "dependency_edges": [

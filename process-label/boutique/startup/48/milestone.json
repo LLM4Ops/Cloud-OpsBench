@@ -53,7 +53,8 @@
             }
           ]
         }
-      ]
+      ],
+      "description": "The target recommendationservice pod is in an image-pull failure state."
     },
     {
       "id": "M2",
@@ -71,7 +72,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The target image pull reports an authorization failure."
     },
     {
       "id": "M3",
@@ -84,7 +86,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The recommendationservice workload configuration exposes the image and absence of an imagePullSecrets reference."
     }
   ],
   "dependency_edges": [

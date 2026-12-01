@@ -28,7 +28,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The service error supplies symptom/dependency localization."
     },
     {
       "id": "M2",
@@ -41,7 +42,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The recommendationservice workload exposes the downstream address configured in its environment."
     },
     {
       "id": "M3",
@@ -195,7 +197,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The actual downstream Service identity and exposed address/port are observed for comparison."
     }
   ],
   "dependency_edges": [

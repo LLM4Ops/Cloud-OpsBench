@@ -111,11 +111,12 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The redis-cart workload fails to start or becomes unavailable."
     },
     {
       "id": "M2",
-      "role": "pod_level_oom_evidence",
+      "role": "runtime_failure_and_configuration",
       "admissible_tool_uses": [
         {
           "tool_name": "DescribeResource",
@@ -129,46 +130,8 @@
           },
           "evidence_patterns": []
         }
-      ]
-    },
-    {
-      "id": "M3",
-      "role": "root_cause_memory_limit_configuration",
-      "admissible_tool_uses": [
-        {
-          "tool_name": "GetAppYAML",
-          "arguments": {
-            "app_name": "redis-cart"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "resource_type": [
-              "deploy",
-              "deployment",
-              "deployments"
-            ],
-            "name": "redis-cart",
-            "namespace": "boutique"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "resource_type": [
-              "rs",
-              "replicaset",
-              "replicasets"
-            ],
-            "name": "redis-cart-754cf58cb4",
-            "namespace": "boutique"
-          },
-          "evidence_patterns": []
-        }
-      ]
+      ],
+      "description": "The redis-cart container has a 5Mi memory limit and the runtime reports that container initialization was OOM-killed or terminated for insufficient memory."
     }
   ],
   "dependency_edges": [
@@ -176,18 +139,12 @@
       "from": "M1",
       "to": "M2",
       "relation": "precedes"
-    },
-    {
-      "from": "M2",
-      "to": "M3",
-      "relation": "precedes"
     }
   ],
   "completion_formula": {
     "all": [
       "M1",
-      "M2",
-      "M3"
+      "M2"
     ]
   }
 }

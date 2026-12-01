@@ -43,6 +43,32 @@
             "service_name": "shippingservice"
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique",
+            "service_name": "shippingservice"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "invalid memory address or nil pointer dereference"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique",
+            "service_name": "shippingservice"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "panic: runtime error: invalid memory address or nil pointer dereference"
+            }
+          ]
         }
       ]
     },

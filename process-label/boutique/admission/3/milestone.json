@@ -11,7 +11,57 @@
     {
       "id": "M0",
       "role": "initial_service_level_symptom",
+      "description": "The checkoutservice service is unreachable or has no serving endpoints.",
       "admissible_tool_uses": [
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "resource_type": "services",
+            "name": "checkoutservice",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "endpoints",
+            "name": [
+              "",
+              null
+            ],
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "checkoutservice"
+            }
+          ]
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "resource_type": "endpoints",
+            "name": "checkoutservice",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "endpoints",
+            "name": "checkoutservice",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "checkoutservice"
+            }
+          ]
+        },
         {
           "tool_name": "GetErrorLogs",
           "arguments": {
@@ -30,82 +80,47 @@
           "evidence_patterns": []
         },
         {
-          "tool_name": "GetResources",
+          "tool_name": "GetRecentLogs",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "endpoints",
-              "endpoint",
-              "ep"
-            ],
-            "name": "checkoutservice"
+            "service_name": "frontend"
           },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "endpoints",
-              "endpoint",
-              "ep"
-            ]
-          },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "could not retrieve currencies: rpc error: code = Canceled desc = context canceled"
+            }
+          ]
         }
       ]
     },
     {
       "id": "M1",
       "role": "primary_workload_creation_symptom",
+      "description": "The checkoutservice workload has no successfully created pods despite desired replicas.",
       "admissible_tool_uses": [
         {
           "tool_name": "GetResources",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
+            "resource_type": "deployments",
+            "name": [
+              "",
+              null
             ]
           },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
-            ],
-            "label_selector": "app=checkoutservice"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "pods",
-              "pod"
-            ],
-            "label_selector": "app=checkoutservice"
-          },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "checkoutservice"
+            }
+          ]
         },
         {
           "tool_name": "DescribeResource",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
-            ],
+            "resource_type": "deployments",
             "name": "checkoutservice"
           },
           "evidence_patterns": []
@@ -113,44 +128,118 @@
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "replicasets",
-              "replicaset",
-              "rs"
-            ]
+            "resource_type": "deployments",
+            "name": "checkoutservice",
+            "namespace": "boutique"
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "checkoutservice"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "replicasets",
+            "name": [
+              "",
+              null
+            ],
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "checkoutservice-d4d5bb7d8"
+            }
+          ]
         },
         {
           "tool_name": "DescribeResource",
           "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "replicasets",
-              "replicaset",
-              "rs"
-            ],
-            "name": "checkoutservice-d4d5bb7d8"
+            "resource_type": "replicasets",
+            "name": "checkoutservice-d4d5bb7d8",
+            "namespace": "boutique"
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "replicasets",
+            "name": "checkoutservice-d4d5bb7d8",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "checkoutservice-d4d5bb7d8"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "pods",
+            "name": [
+              "",
+              null
+            ],
+            "namespace": "boutique",
+            "label_selector": "app=checkoutservice"
+          },
+          "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "deployments",
+            "name": [
+              "",
+              null
+            ],
+            "namespace": "boutique",
+            "label_selector": "app=checkoutservice"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "checkoutservice"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": "events",
+            "name": [
+              "",
+              null
+            ]
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "checkoutservice-d4d5bb7d8"
+            }
+          ]
         }
       ]
     },
     {
       "id": "M2",
-      "role": "admission_denial",
+      "role": "root_cause_mechanism",
+      "description": "The checkoutservice workload references missing ServiceAccount boutique/checkoutservices, preventing pod creation.",
       "admissible_tool_uses": [
         {
           "tool_name": "DescribeResource",
           "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "replicasets",
-              "replicaset",
-              "rs"
-            ],
-            "name": "checkoutservice-d4d5bb7d8"
+            "resource_type": "replicasets",
+            "name": "checkoutservice-d4d5bb7d8",
+            "namespace": "boutique"
           },
           "evidence_patterns": []
         },
@@ -158,50 +247,86 @@
           "tool_name": "GetResources",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "events",
-              "event"
+            "resource_type": "events",
+            "name": [
+              "",
+              null
             ]
           },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
-            ],
-            "name": "checkoutservice"
-          },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "checkoutservice-d4d5bb7d8"
+            }
+          ]
         }
-      ]
-    },
-    {
-      "id": "M3",
-      "role": "root_cause_configuration_confirmation",
-      "admissible_tool_uses": [
+      ],
+      "admissible_evidence_groups": [
         {
-          "tool_name": "GetAppYAML",
-          "arguments": {
-            "app_name": "checkoutservice"
-          },
-          "evidence_patterns": []
+          "tool_uses": [
+            {
+              "tool_name": "GetAppYAML",
+              "arguments": {
+                "app_name": "checkoutservice"
+              },
+              "evidence_patterns": []
+            },
+            {
+              "tool_name": "GetResources",
+              "arguments": {
+                "resource_type": [
+                  "serviceaccounts",
+                  "serviceaccount",
+                  "sa"
+                ],
+                "name": [
+                  "",
+                  null
+                ],
+                "namespace": "boutique"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "literal",
+                  "value": "default"
+                }
+              ]
+            }
+          ]
         },
         {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "serviceaccounts",
-              "serviceaccount",
-              "sa"
-            ]
-          },
-          "evidence_patterns": []
+          "tool_uses": [
+            {
+              "tool_name": "DescribeResource",
+              "arguments": {
+                "namespace": "boutique",
+                "resource_type": "deployments",
+                "name": "checkoutservice"
+              },
+              "evidence_patterns": []
+            },
+            {
+              "tool_name": "GetResources",
+              "arguments": {
+                "resource_type": [
+                  "serviceaccounts",
+                  "serviceaccount",
+                  "sa"
+                ],
+                "name": [
+                  "",
+                  null
+                ],
+                "namespace": "boutique"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "literal",
+                  "value": "default"
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -216,19 +341,13 @@
       "from": "M1",
       "to": "M2",
       "relation": "precedes"
-    },
-    {
-      "from": "M2",
-      "to": "M3",
-      "relation": "precedes"
     }
   ],
   "completion_formula": {
     "all": [
       "M0",
       "M1",
-      "M2",
-      "M3"
+      "M2"
     ]
   }
 }

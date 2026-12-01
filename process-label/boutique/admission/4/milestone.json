@@ -11,7 +11,57 @@
     {
       "id": "M0",
       "role": "initial_service_level_symptom",
+      "description": "The currencyservice service is unreachable or has no serving endpoints.",
       "admissible_tool_uses": [
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "resource_type": "services",
+            "name": "currencyservice",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "endpoints",
+            "name": [
+              "",
+              null
+            ],
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "currencyservice"
+            }
+          ]
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "resource_type": "endpoints",
+            "name": "currencyservice",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "endpoints",
+            "name": "currencyservice",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "currencyservice"
+            }
+          ]
+        },
         {
           "tool_name": "GetErrorLogs",
           "arguments": {
@@ -30,82 +80,47 @@
           "evidence_patterns": []
         },
         {
-          "tool_name": "GetResources",
+          "tool_name": "GetRecentLogs",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "endpoints",
-              "endpoint",
-              "ep"
-            ],
-            "name": "currencyservice"
+            "service_name": "frontend"
           },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "endpoints",
-              "endpoint",
-              "ep"
-            ]
-          },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "could not retrieve currencies: rpc error: code = Unavailable desc = connection error: desc ="
+            }
+          ]
         }
       ]
     },
     {
       "id": "M1",
       "role": "primary_workload_creation_symptom",
+      "description": "The currencyservice workload has no successfully created pods despite desired replicas.",
       "admissible_tool_uses": [
         {
           "tool_name": "GetResources",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
+            "resource_type": "deployments",
+            "name": [
+              "",
+              null
             ]
           },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
-            ],
-            "label_selector": "app=currencyservice"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "pods",
-              "pod"
-            ],
-            "label_selector": "app=currencyservice"
-          },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "currencyservice"
+            }
+          ]
         },
         {
           "tool_name": "DescribeResource",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
-            ],
+            "resource_type": "deployments",
             "name": "currencyservice"
           },
           "evidence_patterns": []
@@ -113,43 +128,117 @@
         {
           "tool_name": "GetResources",
           "arguments": {
+            "resource_type": "deployments",
+            "name": "currencyservice",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "currencyservice"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "replicasets",
-              "replicaset",
-              "rs"
+            "resource_type": "replicasets",
+            "name": [
+              "",
+              null
             ]
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "currencyservice-d98678d66"
+            }
+          ]
         },
         {
           "tool_name": "DescribeResource",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "replicasets",
-              "replicaset",
-              "rs"
-            ],
+            "resource_type": "replicasets",
             "name": "currencyservice-d98678d66"
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "replicasets",
+            "name": "currencyservice-d98678d66",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "currencyservice-d98678d66"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "pods",
+            "name": [
+              "",
+              null
+            ],
+            "namespace": "boutique",
+            "label_selector": "app=currencyservice"
+          },
+          "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "deployments",
+            "name": [
+              "",
+              null
+            ],
+            "namespace": "boutique",
+            "label_selector": "app=currencyservice"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "currencyservice"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "namespace": "boutique",
+            "resource_type": "events",
+            "name": [
+              "",
+              null
+            ]
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "currencyservice-d98678d66"
+            }
+          ]
         }
       ]
     },
     {
       "id": "M2",
-      "role": "admission_denial",
+      "role": "root_cause_mechanism",
+      "description": "The currencyservice workload references missing ServiceAccount boutique/currencyservices, preventing pod creation.",
       "admissible_tool_uses": [
         {
           "tool_name": "DescribeResource",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "replicasets",
-              "replicaset",
-              "rs"
-            ],
+            "resource_type": "replicasets",
             "name": "currencyservice-d98678d66"
           },
           "evidence_patterns": []
@@ -158,50 +247,86 @@
           "tool_name": "GetResources",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "events",
-              "event"
+            "resource_type": "events",
+            "name": [
+              "",
+              null
             ]
           },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
-            ],
-            "name": "currencyservice"
-          },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "currencyservice-d98678d66"
+            }
+          ]
         }
-      ]
-    },
-    {
-      "id": "M3",
-      "role": "root_cause_configuration_confirmation",
-      "admissible_tool_uses": [
+      ],
+      "admissible_evidence_groups": [
         {
-          "tool_name": "GetAppYAML",
-          "arguments": {
-            "app_name": "currencyservice"
-          },
-          "evidence_patterns": []
+          "tool_uses": [
+            {
+              "tool_name": "GetAppYAML",
+              "arguments": {
+                "app_name": "currencyservice"
+              },
+              "evidence_patterns": []
+            },
+            {
+              "tool_name": "GetResources",
+              "arguments": {
+                "resource_type": [
+                  "serviceaccounts",
+                  "serviceaccount",
+                  "sa"
+                ],
+                "name": [
+                  "",
+                  null
+                ],
+                "namespace": "boutique"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "literal",
+                  "value": "default"
+                }
+              ]
+            }
+          ]
         },
         {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "serviceaccounts",
-              "serviceaccount",
-              "sa"
-            ]
-          },
-          "evidence_patterns": []
+          "tool_uses": [
+            {
+              "tool_name": "DescribeResource",
+              "arguments": {
+                "namespace": "boutique",
+                "resource_type": "deployments",
+                "name": "currencyservice"
+              },
+              "evidence_patterns": []
+            },
+            {
+              "tool_name": "GetResources",
+              "arguments": {
+                "resource_type": [
+                  "serviceaccounts",
+                  "serviceaccount",
+                  "sa"
+                ],
+                "name": [
+                  "",
+                  null
+                ],
+                "namespace": "boutique"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "literal",
+                  "value": "default"
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -216,19 +341,13 @@
       "from": "M1",
       "to": "M2",
       "relation": "precedes"
-    },
-    {
-      "from": "M2",
-      "to": "M3",
-      "relation": "precedes"
     }
   ],
   "completion_formula": {
     "all": [
       "M0",
       "M1",
-      "M2",
-      "M3"
+      "M2"
     ]
   }
 }

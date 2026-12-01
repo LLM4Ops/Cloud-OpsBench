@@ -56,11 +56,12 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The target workload is Pending; where originally annotated, existing pod placement context is also observed."
     },
     {
       "id": "M2",
-      "role": "scheduler_reason_and_pod_tolerations",
+      "role": "specific_untolerated_taint",
       "admissible_tool_uses": [
         {
           "tool_name": "DescribeResource",
@@ -74,54 +75,8 @@
           },
           "evidence_patterns": []
         }
-      ]
-    },
-    {
-      "id": "M3",
-      "role": "root_cause_node_taint_evidence",
-      "admissible_tool_uses": [
-        {
-          "tool_name": "GetClusterConfiguration",
-          "arguments": {},
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "node",
-              "nodes"
-            ],
-            "name": "worker-01"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "node",
-              "nodes"
-            ],
-            "name": "worker-02"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "node",
-              "nodes"
-            ],
-            "name": "worker-03"
-          },
-          "evidence_patterns": []
-        }
-      ]
+      ],
+      "description": "The pod has no matching toleration for the critical=true taint reported on all three worker nodes, so the scheduler cannot place it."
     }
   ],
   "dependency_edges": [
@@ -129,18 +84,12 @@
       "from": "M1",
       "to": "M2",
       "relation": "precedes"
-    },
-    {
-      "from": "M2",
-      "to": "M3",
-      "relation": "precedes"
     }
   ],
   "completion_formula": {
     "all": [
       "M1",
-      "M2",
-      "M3"
+      "M2"
     ]
   }
 }

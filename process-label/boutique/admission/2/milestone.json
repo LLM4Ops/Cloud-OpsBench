@@ -11,7 +11,57 @@
     {
       "id": "M0",
       "role": "initial_service_level_symptom",
+      "description": "The cartservice service is unreachable or has no serving endpoints.",
       "admissible_tool_uses": [
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "resource_type": "services",
+            "name": "cartservice",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "endpoints",
+            "name": [
+              "",
+              null
+            ],
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "cartservice"
+            }
+          ]
+        },
+        {
+          "tool_name": "DescribeResource",
+          "arguments": {
+            "resource_type": "endpoints",
+            "name": "cartservice",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "endpoints",
+            "name": "cartservice",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "cartservice"
+            }
+          ]
+        },
         {
           "tool_name": "GetErrorLogs",
           "arguments": {
@@ -30,82 +80,73 @@
           "evidence_patterns": []
         },
         {
-          "tool_name": "GetResources",
+          "tool_name": "GetRecentLogs",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "endpoints",
-              "endpoint",
-              "ep"
-            ],
-            "name": "cartservice"
+            "service_name": "frontend"
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc ="
+            }
+          ]
         },
         {
-          "tool_name": "GetResources",
+          "tool_name": "GetRecentLogs",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "endpoints",
-              "endpoint",
-              "ep"
-            ]
+            "service_name": "frontend"
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "failed to add to cart: rpc error: code = Unavailable desc = connection error: desc ="
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique",
+            "service_name": "frontend"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "failed to complete the order: rpc error: code = Internal desc = cart failure: failed to get user car"
+            }
+          ]
         }
       ]
     },
     {
       "id": "M1",
       "role": "primary_workload_creation_symptom",
+      "description": "The cartservice workload has no successfully created pods despite desired replicas.",
       "admissible_tool_uses": [
         {
           "tool_name": "GetResources",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
+            "resource_type": "deployments",
+            "name": [
+              "",
+              null
             ]
           },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
-            ],
-            "label_selector": "app=cartservice"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "pods",
-              "pod"
-            ],
-            "label_selector": "app=cartservice"
-          },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "cartservice"
+            }
+          ]
         },
         {
           "tool_name": "DescribeResource",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
-            ],
+            "resource_type": "deployments",
             "name": "cartservice"
           },
           "evidence_patterns": []
@@ -113,43 +154,117 @@
         {
           "tool_name": "GetResources",
           "arguments": {
+            "resource_type": "deployments",
+            "name": "cartservice",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "cartservice"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "replicasets",
-              "replicaset",
-              "rs"
+            "resource_type": "replicasets",
+            "name": [
+              "",
+              null
             ]
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "cartservice-d68b7d767"
+            }
+          ]
         },
         {
           "tool_name": "DescribeResource",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "replicasets",
-              "replicaset",
-              "rs"
-            ],
+            "resource_type": "replicasets",
             "name": "cartservice-d68b7d767"
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "replicasets",
+            "name": "cartservice-d68b7d767",
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "cartservice-d68b7d767"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "pods",
+            "name": [
+              "",
+              null
+            ],
+            "namespace": "boutique",
+            "label_selector": "app=cartservice"
+          },
+          "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "deployments",
+            "name": [
+              "",
+              null
+            ],
+            "namespace": "boutique",
+            "label_selector": "app=cartservice"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "cartservice"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetResources",
+          "arguments": {
+            "resource_type": "events",
+            "name": [
+              "",
+              null
+            ],
+            "namespace": "boutique"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "cartservice-d68b7d767"
+            }
+          ]
         }
       ]
     },
     {
       "id": "M2",
-      "role": "admission_denial",
+      "role": "root_cause_mechanism",
+      "description": "The cartservice workload references missing ServiceAccount boutique/cartservices, preventing pod creation.",
       "admissible_tool_uses": [
         {
           "tool_name": "DescribeResource",
           "arguments": {
             "namespace": "boutique",
-            "resource_type": [
-              "replicasets",
-              "replicaset",
-              "rs"
-            ],
+            "resource_type": "replicasets",
             "name": "cartservice-d68b7d767"
           },
           "evidence_patterns": []
@@ -157,51 +272,87 @@
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "events",
-              "event"
-            ]
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "deployments",
-              "deployment",
-              "deploy"
+            "resource_type": "events",
+            "name": [
+              "",
+              null
             ],
-            "name": "cartservice"
+            "namespace": "boutique"
           },
-          "evidence_patterns": []
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "cartservice-d68b7d767"
+            }
+          ]
         }
-      ]
-    },
-    {
-      "id": "M3",
-      "role": "root_cause_configuration_confirmation",
-      "admissible_tool_uses": [
+      ],
+      "admissible_evidence_groups": [
         {
-          "tool_name": "GetAppYAML",
-          "arguments": {
-            "app_name": "cartservice"
-          },
-          "evidence_patterns": []
+          "tool_uses": [
+            {
+              "tool_name": "GetAppYAML",
+              "arguments": {
+                "app_name": "cartservice"
+              },
+              "evidence_patterns": []
+            },
+            {
+              "tool_name": "GetResources",
+              "arguments": {
+                "resource_type": [
+                  "serviceaccounts",
+                  "serviceaccount",
+                  "sa"
+                ],
+                "name": [
+                  "",
+                  null
+                ],
+                "namespace": "boutique"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "literal",
+                  "value": "default"
+                }
+              ]
+            }
+          ]
         },
         {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "serviceaccounts",
-              "serviceaccount",
-              "sa"
-            ]
-          },
-          "evidence_patterns": []
+          "tool_uses": [
+            {
+              "tool_name": "DescribeResource",
+              "arguments": {
+                "namespace": "boutique",
+                "resource_type": "deployments",
+                "name": "cartservice"
+              },
+              "evidence_patterns": []
+            },
+            {
+              "tool_name": "GetResources",
+              "arguments": {
+                "resource_type": [
+                  "serviceaccounts",
+                  "serviceaccount",
+                  "sa"
+                ],
+                "name": [
+                  "",
+                  null
+                ],
+                "namespace": "boutique"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "literal",
+                  "value": "default"
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -216,19 +367,13 @@
       "from": "M1",
       "to": "M2",
       "relation": "precedes"
-    },
-    {
-      "from": "M2",
-      "to": "M3",
-      "relation": "precedes"
     }
   ],
   "completion_formula": {
     "all": [
       "M0",
       "M1",
-      "M2",
-      "M3"
+      "M2"
     ]
   }
 }

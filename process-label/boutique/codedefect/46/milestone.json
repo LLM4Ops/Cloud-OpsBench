@@ -30,6 +30,19 @@
             "service_name": "frontend"
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique",
+            "service_name": "frontend"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "mismatching currency codes"
+            }
+          ]
         }
       ]
     },

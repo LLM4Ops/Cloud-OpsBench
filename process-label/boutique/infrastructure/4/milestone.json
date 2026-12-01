@@ -32,7 +32,8 @@
             }
           ]
         }
-      ]
+      ],
+      "description": "Pod creation/startup failures are localized to a particular node."
     },
     {
       "id": "M2",
@@ -41,7 +42,6 @@
         {
           "tool_name": "DescribeResource",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "nodes",
               "node"
@@ -53,7 +53,6 @@
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "nodes",
               "node"
@@ -126,7 +125,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "Node/runtime observations identify an infrastructure or container-runtime problem rather than an isolated application error."
     },
     {
       "id": "M3",
@@ -140,7 +140,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The containerd service status on worker-02 directly identifies the stopped/unavailable component."
     }
   ],
   "dependency_edges": [

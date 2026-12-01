@@ -47,7 +47,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "entry_pod_health_symptom"
     },
     {
       "id": "M1",
@@ -60,12 +61,39 @@
             "service_name": "ts-delivery-service"
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "train-ticket",
+            "service_name": "ts-delivery-service"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "Communications link failure"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "train-ticket",
+            "service_name": "ts-delivery-service"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "Connection refused"
+            }
+          ]
         }
-      ]
+      ],
+      "description": "first_level_runtime_semantic_evidence"
     },
     {
       "id": "M2",
-      "role": "configuration_reference_evidence",
+      "role": "workload_database_configuration_and_secret_values",
       "admissible_tool_uses": [
         {
           "tool_name": "GetAppYAML",
@@ -74,40 +102,46 @@
           },
           "evidence_patterns": []
         }
-      ]
-    },
-    {
-      "id": "M3",
-      "role": "root_cause_secret_port_evidence",
-      "admissible_tool_uses": [
+      ],
+      "description": "The ts-delivery-service workload references Secret ts-delivery-mysql; the referenced Secret configures MySQL port 34006 for tsdb-mysql-leader.",
+      "admissible_evidence_groups": [
         {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "train-ticket",
-            "resource_type": [
-              "secret",
-              "secrets"
-            ],
-            "name": "ts-delivery-mysql"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "namespace": "train-ticket",
-            "resource_type": [
-              "secret",
-              "secrets"
-            ],
-            "name": "ts-delivery-mysql"
-          },
-          "evidence_patterns": []
+          "tool_uses": [
+            {
+              "tool_name": "DescribeResource",
+              "arguments": {
+                "namespace": "train-ticket",
+                "resource_type": [
+                  "pod",
+                  "pods"
+                ],
+                "name": "ts-delivery-service-787cbf858d-2hs67"
+              },
+              "evidence_patterns": []
+            },
+            {
+              "tool_name": "GetResources",
+              "arguments": {
+                "namespace": "train-ticket",
+                "resource_type": [
+                  "secret",
+                  "secrets"
+                ],
+                "name": "ts-delivery-mysql"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "literal",
+                  "value": "\ndata:\n"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
     {
-      "id": "M4",
+      "id": "M3",
       "role": "actual_db_service_port_evidence",
       "admissible_tool_uses": [
         {
@@ -189,7 +223,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The actual tsdb-mysql-leader Service or endpoint exposes port 3306."
     }
   ],
   "dependency_edges": [
@@ -207,16 +242,6 @@
       "from": "M1",
       "to": "M3",
       "relation": "precedes"
-    },
-    {
-      "from": "M2",
-      "to": "M4",
-      "relation": "precedes"
-    },
-    {
-      "from": "M3",
-      "to": "M4",
-      "relation": "precedes"
     }
   ],
   "completion_formula": {
@@ -224,8 +249,7 @@
       "M0",
       "M1",
       "M2",
-      "M3",
-      "M4"
+      "M3"
     ]
   }
 }

@@ -111,7 +111,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "Workload or endpoint availability problems are associated with the affected node."
     },
     {
       "id": "M2",
@@ -120,7 +121,6 @@
         {
           "tool_name": "DescribeResource",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "nodes",
               "node"
@@ -132,7 +132,6 @@
         {
           "tool_name": "GetResources",
           "arguments": {
-            "namespace": "boutique",
             "resource_type": [
               "nodes",
               "node"
@@ -185,7 +184,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "Node status, heartbeat/events or target-pod context localize the problem to node management."
     },
     {
       "id": "M3",
@@ -199,7 +199,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The kubelet service status on worker-01 directly identifies the stopped node-management component."
     }
   ],
   "dependency_edges": [

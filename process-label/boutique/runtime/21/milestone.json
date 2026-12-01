@@ -152,11 +152,12 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The recommendationservice container repeatedly restarts or becomes unavailable."
     },
     {
       "id": "M2",
-      "role": "probe_failure_evidence",
+      "role": "runtime_failure_and_configuration",
       "admissible_tool_uses": [
         {
           "tool_name": "DescribeResource",
@@ -170,46 +171,8 @@
           },
           "evidence_patterns": []
         }
-      ]
-    },
-    {
-      "id": "M3",
-      "role": "root_cause_probe_configuration",
-      "admissible_tool_uses": [
-        {
-          "tool_name": "GetAppYAML",
-          "arguments": {
-            "app_name": "recommendationservice"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "resource_type": [
-              "deploy",
-              "deployment",
-              "deployments"
-            ],
-            "name": "recommendationservice",
-            "namespace": "boutique"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "resource_type": [
-              "rs",
-              "replicaset",
-              "replicasets"
-            ],
-            "name": "recommendationservice-649b47b8f5",
-            "namespace": "boutique"
-          },
-          "evidence_patterns": []
-        }
-      ]
+      ],
+      "description": "The recommendationservice liveness probe has initial delay, timeout and period of 1 second and failure threshold 1, alongside probe failures and container restarts."
     }
   ],
   "dependency_edges": [
@@ -217,18 +180,12 @@
       "from": "M1",
       "to": "M2",
       "relation": "precedes"
-    },
-    {
-      "from": "M2",
-      "to": "M3",
-      "relation": "precedes"
     }
   ],
   "completion_formula": {
     "all": [
       "M1",
-      "M2",
-      "M3"
+      "M2"
     ]
   }
 }

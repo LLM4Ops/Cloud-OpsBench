@@ -44,11 +44,12 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "The target workload is Pending; where originally annotated, existing pod placement context is also observed."
     },
     {
       "id": "M2",
-      "role": "scheduler_reason",
+      "role": "all_nodes_unschedulable",
       "admissible_tool_uses": [
         {
           "tool_name": "DescribeResource",
@@ -86,99 +87,8 @@
           },
           "evidence_patterns": []
         }
-      ]
-    },
-    {
-      "id": "M3",
-      "role": "root_cause_node_state_evidence",
-      "admissible_tool_uses": [
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "node",
-              "nodes"
-            ]
-          },
-          "evidence_patterns": [
-            {
-              "kind": "literal",
-              "value": "SchedulingDisabled"
-            }
-          ]
-        },
-        {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "node",
-              "nodes"
-            ],
-            "show_labels": true
-          },
-          "evidence_patterns": [
-            {
-              "kind": "literal",
-              "value": "SchedulingDisabled"
-            }
-          ]
-        },
-        {
-          "tool_name": "GetClusterConfiguration",
-          "arguments": {},
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "node",
-              "nodes"
-            ],
-            "name": "master"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "node",
-              "nodes"
-            ],
-            "name": "worker-01"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "node",
-              "nodes"
-            ],
-            "name": "worker-02"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "namespace": "boutique",
-            "resource_type": [
-              "node",
-              "nodes"
-            ],
-            "name": "worker-03"
-          },
-          "evidence_patterns": []
-        }
-      ]
+      ],
+      "description": "The scheduler reports that all four nodes are unschedulable, preventing the target pod from being placed."
     }
   ],
   "dependency_edges": [
@@ -186,18 +96,12 @@
       "from": "M1",
       "to": "M2",
       "relation": "precedes"
-    },
-    {
-      "from": "M2",
-      "to": "M3",
-      "relation": "precedes"
     }
   ],
   "completion_formula": {
     "all": [
       "M1",
-      "M2",
-      "M3"
+      "M2"
     ]
   }
 }

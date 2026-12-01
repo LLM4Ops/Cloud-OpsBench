@@ -352,6 +352,136 @@
             "namespace": "train-ticket",
             "service_name": "ts-wait-order-service"
           }
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "train-ticket",
+            "service_name": "ts-price-service"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "Too many connections"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "train-ticket",
+            "service_name": "ts-route-service"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "Too many connections"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "train-ticket",
+            "service_name": "ts-security-service"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "Too many connections"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "train-ticket",
+            "service_name": "ts-station-food-service"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "Too many connections"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "train-ticket",
+            "service_name": "ts-train-food-service"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "Too many connections"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "train-ticket",
+            "service_name": "ts-train-service"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "Too many connections"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "train-ticket",
+            "service_name": "ts-travel-service"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "Too many connections"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "train-ticket",
+            "service_name": "ts-travel2-service"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "Too many connections"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "train-ticket",
+            "service_name": "ts-user-service"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "Too many connections"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "train-ticket",
+            "service_name": "ts-wait-order-service"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "Too many connections"
+            }
+          ]
         }
       ]
     },
@@ -384,6 +514,19 @@
               "kind": "literal",
               "value": "tsdb-mysql"
             },
+            {
+              "kind": "literal",
+              "value": "Too many connections"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetErrorLogs",
+          "arguments": {
+            "namespace": "train-ticket",
+            "service_name": "tsdb-mysql"
+          },
+          "evidence_patterns": [
             {
               "kind": "literal",
               "value": "Too many connections"

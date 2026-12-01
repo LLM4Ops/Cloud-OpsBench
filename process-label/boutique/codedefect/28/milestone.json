@@ -30,6 +30,32 @@
             "service_name": "frontend"
           },
           "evidence_patterns": []
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique",
+            "service_name": "frontend"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "failed to complete the order: rpc error: code = Internal desc = failed to charge card: charge card e"
+            }
+          ]
+        },
+        {
+          "tool_name": "GetRecentLogs",
+          "arguments": {
+            "namespace": "boutique",
+            "service_name": "frontend"
+          },
+          "evidence_patterns": [
+            {
+              "kind": "literal",
+              "value": "could not retrieve currencies: rpc error: code = Canceled desc = context canceled"
+            }
+          ]
         }
       ]
     },

@@ -47,7 +47,8 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "entry_pod_health_symptom"
     },
     {
       "id": "M1",
@@ -61,11 +62,12 @@
           },
           "evidence_patterns": []
         }
-      ]
+      ],
+      "description": "first_level_runtime_semantic_evidence"
     },
     {
       "id": "M2",
-      "role": "configuration_reference_evidence",
+      "role": "workload_database_configuration_and_secret_values",
       "admissible_tool_uses": [
         {
           "tool_name": "GetAppYAML",
@@ -74,35 +76,41 @@
           },
           "evidence_patterns": []
         }
-      ]
-    },
-    {
-      "id": "M3",
-      "role": "root_cause_secret_value_evidence",
-      "admissible_tool_uses": [
+      ],
+      "description": "The ts-station-service workload references Secret ts-station-mysql; the referenced Secret contains the database credentials used by the workload.",
+      "admissible_evidence_groups": [
         {
-          "tool_name": "GetResources",
-          "arguments": {
-            "namespace": "train-ticket",
-            "resource_type": [
-              "secret",
-              "secrets"
-            ],
-            "name": "ts-station-mysql"
-          },
-          "evidence_patterns": []
-        },
-        {
-          "tool_name": "DescribeResource",
-          "arguments": {
-            "namespace": "train-ticket",
-            "resource_type": [
-              "secret",
-              "secrets"
-            ],
-            "name": "ts-station-mysql"
-          },
-          "evidence_patterns": []
+          "tool_uses": [
+            {
+              "tool_name": "DescribeResource",
+              "arguments": {
+                "namespace": "train-ticket",
+                "resource_type": [
+                  "pod",
+                  "pods"
+                ],
+                "name": "ts-station-service-fd984464d-g552p"
+              },
+              "evidence_patterns": []
+            },
+            {
+              "tool_name": "GetResources",
+              "arguments": {
+                "namespace": "train-ticket",
+                "resource_type": [
+                  "secret",
+                  "secrets"
+                ],
+                "name": "ts-station-mysql"
+              },
+              "evidence_patterns": [
+                {
+                  "kind": "literal",
+                  "value": "\ndata:\n"
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -117,19 +125,13 @@
       "from": "M1",
       "to": "M2",
       "relation": "precedes"
-    },
-    {
-      "from": "M1",
-      "to": "M3",
-      "relation": "precedes"
     }
   ],
   "completion_formula": {
     "all": [
       "M0",
       "M1",
-      "M2",
-      "M3"
+      "M2"
     ]
   }
 }
