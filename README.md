@@ -9,6 +9,10 @@ The current release covers **two microservice systems**, **57 fault types**, and
 
 ![Overview of Cloud-OpsBench](https://github.com/LLM4Ops/Cloud-OpsBench/blob/main/resource/overview_new.png)
 
+## Cloud-OpsBench Suite
+
+The [Cloud-OpsBench Suite](suite/) replays 81 selected incidents in isolated Docker environments with Prometheus and Loki. Pi and OpenCode can investigate each incident through MCP and produce an open-ended diagnosis. The [quickstart](suite/sources/cloudopsbench/README.md) shows how to run a case, query the evidence, and check the agent connection.
+
 ## Key Features
 
 - **Agentic RCA benchmark**: designed for multi-step diagnosis with tool use, not static classification.
@@ -47,6 +51,7 @@ Cloud-OpsBench/
 │   ├── server.py
 │   ├── examples/
 │   └── tests/
+├── suite/
 └── resource/
 ```
 

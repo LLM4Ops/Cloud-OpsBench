@@ -1,0 +1,5 @@
+**
+!Dockerfile
+!tool_api.py
+!bin/
+!bin/kubectl

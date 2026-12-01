@@ -1,0 +1,89 @@
+name: cloud-opsbench-suite
+
+x-tool-runtime: &tool-runtime
+  image: cloud-opsbench-suite-tool-api:local
+  read_only: true
+  environment:
+    CLOUD_OPSBENCH_DATA: /case
+    CLOUD_OPSBENCH_PROMETHEUS: http://prometheus:9090
+    CLOUD_OPSBENCH_LOKI: http://loki:3100
+  volumes:
+    - type: bind
+      source: ${CLOUD_OPSBENCH_CASE_DIR:-./case}
+      target: /case
+      read_only: true
+      bind:
+        create_host_path: false
+
+services:
+  metrics-import:
+    image: quay.io/prometheus/prometheus:v3.16.0
+    entrypoint: [/bin/sh, /input/seed-metrics.sh]
+    volumes:
+      - type: bind
+        source: ${CLOUD_OPSBENCH_CASE_DIR:-./case}/case.openmetrics
+        target: /input/case.openmetrics
+        read_only: true
+        bind:
+          create_host_path: false
+      - ${CLOUD_OPSBENCH_CONFIG_DIR:-.}/seed-metrics.sh:/input/seed-metrics.sh:ro
+      - prometheus-data:/prometheus
+
+  prometheus:
+    image: quay.io/prometheus/prometheus:v3.16.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus/tsdb
+      - --storage.tsdb.retention.time=2y
+    volumes:
+      - ${CLOUD_OPSBENCH_CONFIG_DIR:-.}/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:${CLOUD_OPSBENCH_PROMETHEUS_PORT:-19091}:9090"
+    depends_on:
+      metrics-import:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, /bin/wget, -q, -O, /dev/null, 'http://127.0.0.1:9090/-/ready']
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  loki:
+    image: grafana/loki:3.7.10
+    command: [-config.file=/etc/loki/replay.yaml]
+    volumes:
+      - ${CLOUD_OPSBENCH_CONFIG_DIR:-.}/loki.yaml:/etc/loki/replay.yaml:ro
+      - loki-data:/loki
+    ports:
+      - "127.0.0.1:${CLOUD_OPSBENCH_LOKI_PORT:-13101}:3100"
+
+  logs-import:
+    <<: *tool-runtime
+    pull_policy: never
+    command: [python3, tool_api.py, seed-logs]
+    depends_on:
+      loki:
+        condition: service_started
+      metrics-import:
+        condition: service_completed_successfully
+
+  tool-api:
+    <<: *tool-runtime
+    build: .
+    ports:
+      - "127.0.0.1:${CLOUD_OPSBENCH_TOOL_PORT:-18080}:18080"
+    depends_on:
+      prometheus:
+        condition: service_healthy
+      logs-import:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, python3, -c, 'from urllib.request import urlopen; urlopen("http://127.0.0.1:18080/case", timeout=2).close()']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  prometheus-data:
+  loki-data:

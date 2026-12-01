@@ -1,0 +1,10 @@
+**
+!agent/
+!agent/Dockerfile
+!agent/package.json
+!agent/package-lock.json
+!agent/requirements.txt
+!agent/run_opencode.py
+!agent/container_entry.py
+!bin/
+!bin/mcp_bridge.py

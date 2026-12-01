@@ -1,0 +1,6 @@
+services:
+  tool-api:
+    networks: [default, agent]
+
+networks:
+  agent: {}

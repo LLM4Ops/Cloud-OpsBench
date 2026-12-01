@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "1.6.0",
+    "opencode-ai": "1.18.31"
+  }
+}
