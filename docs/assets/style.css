@@ -65,7 +65,7 @@ h1{font-size:clamp(36px,4.2vw,56px);letter-spacing:-.055em}
 .affiliations{color:var(--muted)}
 .academic-hero .hero-actions{margin-top:24px}
 .hero-summary{margin-top:26px}
-.community-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:28px}
+.community-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:28px}
 .community-entry{border-top:1px solid var(--line);padding-top:22px;min-width:0}
 .community-entry .community-type{color:var(--muted);margin:0 0 12px;font-size:10px;letter-spacing:.08em}
 .community-entry h3{font-size:23px;margin-bottom:12px}

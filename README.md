@@ -25,6 +25,7 @@ The [Cloud-OpsBench Suite](suite/) replays 81 selected incidents in isolated Doc
 
 - **[OpenSRE](https://www.opensre.com/docs/cloudopsbench)** — Officially integrates Cloud-OpsBench for reproducible SRE-agent evaluation and publishes benchmark results in its [[homepage]](https://www.opensre.com/docs/showcase#put-it-through-cloudopsbench).
 - **[Alibaba Cloud STAROps](https://sls.aliyun.com/doc/starops/benchmark/rca/rca_benchmark_dataset.html)** — References Cloud-OpsBench as a representative benchmark for Agentic RCA.
+- **[Komodor](https://blog.niradler.com/how-to-make-ai-agents-improve-themselves)** — Used Cloud-OpsBench to evaluate and validate the self-improvement of its Kubernetes RCA agent.
 - **[Jaeger](https://github.com/jaegertracing/jaeger/issues/9135)** — References Cloud-OpsBench as an academic RCA benchmark informing evaluation of the Jaeger AI Assistant.
 - **[CloudWise / Castrel SRE Agent](https://cloudwise.ai/)** — Reports 82.8% root-cause accuracy on all 204 Train-Ticket cases in Cloud-OpsBench.[[link]](https://www.sohu.com/a/1067335594_122756788)
   
